@@ -72,7 +72,17 @@
   .putkikortti p{margin:0 0 14px;color:var(--harmaa)}
   .putkikortti .lisa{margin-top:auto;font-weight:800;color:var(--oranssi-tumma)}
 
-  .putki{scroll-margin-top:12px}
+  .putki{scroll-margin-top:80px}
+  .valikkokaista{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--reuna);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .putkivalikko{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:thin}
+  .putkivalikko button{font:inherit;font-size:.92rem;font-weight:700;flex:none;border:2px solid var(--reuna);background:#fff;color:var(--tumma);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+  .putkivalikko button:hover{border-color:var(--oranssi-vaalea)}
+  .putkivalikko button[aria-selected="true"]{background:var(--oranssi);border-color:var(--oranssi);color:var(--tumma)}
+  .putkivalikko .nro{color:var(--oranssi-tumma);margin-right:6px}
+  .putkivalikko button[aria-selected="true"] .nro{color:var(--tumma)}
+  .js [data-putkipaneeli][hidden]{display:none}
+  .selaus{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--reuna)}
+  .selaus button{font:inherit;font-weight:700;background:none;border:0;color:var(--oranssi-tumma);text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
   .putki-yla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
   @media (max-width:880px){.putki-yla{grid-template-columns:1fr}}
   .kulku{list-style:none;margin:0;padding:0}
@@ -205,43 +215,62 @@
   </div>
 </section>
 
-<section class="osio" id="putket" aria-labelledby="h-putket">
+<section class="osio" id="putket" aria-labelledby="h-putket" style="padding-bottom:28px">
   <div class="sisa">
     <p class="ylaots">Automaatioputket</p>
     <h2 id="h-putket">6 putkea tilaajan koko elinkaarelle</h2>
-    <p class="ingressi">Tervetulosta uudelleenaktivointiin. Valitse putki, niin näet sen kulun, viestit ja Custobar-asetukset.</p>
-    <div class="putkikortit">
-      <a class="putkikortti" href="#putki-tervetuloa">
-        <span class="rivi"><span class="numero">01</span><span class="lappu">Tervetulo</span></span>
+    <p class="ingressi">Tervetulosta uudelleenaktivointiin. Jokainen putki on omalla välilehdellään: valitse putki, niin näet sen kulun, viestit ja Custobar-asetukset.</p>
+  </div>
+</section>
+
+<div class="valikkokaista" id="valikko">
+  <div class="sisa">
+    <div class="putkivalikko" role="tablist" aria-label="Automaatioputket">
+      <button type="button" role="tab" id="ptab-yleis" aria-controls="paneeli-yleis" aria-selected="true">Kaikki putket</button>
+      <button type="button" role="tab" id="ptab-tervetuloa" aria-controls="putki-tervetuloa" aria-selected="false"><span class="nro">01</span>Tervetuloa</button>
+      <button type="button" role="tab" id="ptab-opintopolku" aria-controls="putki-opintopolku" aria-selected="false"><span class="nro">02</span>Opintopolku</button>
+      <button type="button" role="tab" id="ptab-selauksen-hylkays" aria-controls="putki-selauksen-hylkays" aria-selected="false"><span class="nro">03</span>Muistutus</button>
+      <button type="button" role="tab" id="ptab-kayton-jalkeen" aria-controls="putki-kayton-jalkeen" aria-selected="false"><span class="nro">04</span>Kokeilun jälkeen</button>
+      <button type="button" role="tab" id="ptab-uudelleenaktivointi" aria-controls="putki-uudelleenaktivointi" aria-selected="false"><span class="nro">05</span>Uudelleenaktivointi</button>
+      <button type="button" role="tab" id="ptab-viikkokirje" aria-controls="putki-viikkokirje" aria-selected="false"><span class="nro">06</span>Viikkokirje</button>
+    </div>
+  </div>
+</div>
+
+<section class="osio" id="paneeli-yleis" role="tabpanel" aria-labelledby="ptab-yleis" data-putkipaneeli="yleis" style="padding-top:40px">
+  <div class="sisa">
+    <div class="putkikortit" style="margin-top:0">
+      <a class="putkikortti" href="#putki-tervetuloa" data-putki="tervetuloa">
+        <span class="rivi"><span class="numero">01</span><span class="lappu">Tervetuloa</span></span>
         <h3>Tervetuloa-sarja</h3>
         <p>Kolme viestiä viidessä päivässä: kuka kirjoittaa, keitä tiimissä on ja mistä tilaaja haluaa kuulla lisää.</p>
         <span class="lisa">3 viestiä →</span>
       </a>
-      <a class="putkikortti" href="#putki-opintopolku">
+      <a class="putkikortti" href="#putki-opintopolku" data-putki="opintopolku">
         <span class="rivi"><span class="numero">02</span><span class="lappu">Nurturointi</span></span>
         <h3>Opintopolku: tekoäly markkinoinnin apuna</h3>
         <p>Neljän viestin sarja, joka vie kiinnostuneen tilaajan liitännäisistä automaatioihin, mainontaan ja agentteihin.</p>
         <span class="lisa">4 viestiä →</span>
       </a>
-      <a class="putkikortti" href="#putki-selauksen-hylkays">
+      <a class="putkikortti" href="#putki-selauksen-hylkays" data-putki="selauksen-hylkays">
         <span class="rivi"><span class="numero">03</span><span class="lappu">Selauksen hylkäys</span></span>
         <h3>Jäikö kesken? Sivutarkastaja-muistutus</h3>
         <p>Kaksi muistutusta tilaajalle, joka tutustui Sivutarkastajaan mutta ei vielä kokeillut sitä.</p>
         <span class="lisa">2 viestiä →</span>
       </a>
-      <a class="putkikortti" href="#putki-kayton-jalkeen">
+      <a class="putkikortti" href="#putki-kayton-jalkeen" data-putki="kayton-jalkeen">
         <span class="rivi"><span class="numero">04</span><span class="lappu">Seuranta ja palaute</span></span>
         <h3>Kokeilun jälkeen: vinkit ja palaute</h3>
         <p>Kiitos ja kolme vinkkiä raportin lukemiseen, viikon päästä yksi palautekysymys.</p>
         <span class="lisa">2 viestiä →</span>
       </a>
-      <a class="putkikortti" href="#putki-uudelleenaktivointi">
+      <a class="putkikortti" href="#putki-uudelleenaktivointi" data-putki="uudelleenaktivointi">
         <span class="rivi"><span class="numero">05</span><span class="lappu">Uudelleenaktivointi</span></span>
         <h3>Uudelleenaktivointi ja listan siivous</h3>
         <p>Kolme viestiä tilaajalle, joka ei ole avannut kirjeitä 90 päivään. Lopuksi passiiviset poistetaan listalta.</p>
         <span class="lisa">3 viestiä →</span>
       </a>
-      <a class="putkikortti" href="#putki-viikkokirje">
+      <a class="putkikortti" href="#putki-viikkokirje" data-putki="viikkokirje">
         <span class="rivi"><span class="numero">06</span><span class="lappu">Toistuva</span></span>
         <h3>Viikkokirje</h3>
         <p>Joka maanantai uusi kirje LohiAI-sivuston sisällöstä. Kirjeet tehdään omassa projektissaan.</p>
@@ -251,7 +280,7 @@
   </div>
 </section>
 
-<section class="osio putki vaalea" id="putki-tervetuloa" aria-labelledby="h-tervetuloa">
+<section class="osio putki" id="putki-tervetuloa" role="tabpanel" aria-labelledby="ptab-tervetuloa" data-putkipaneeli="tervetuloa" style="padding-top:40px">
   <div class="sisa">
     <p class="ylaots">Putki 01 · Tervetuloviestisarja</p>
     <h2 id="h-tervetuloa">Tervetuloa-sarja</h2>
@@ -564,9 +593,11 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
         </details>
       </div>
     </article>
+    <nav class="selaus" aria-label="Putkien selaus">
+<button type="button" data-putki="yleis">← Kaikki putket</button><button type="button" data-putki="opintopolku">02 Opintopolku →</button>    </nav>
   </div>
 </section>
-<section class="osio putki " id="putki-opintopolku" aria-labelledby="h-opintopolku">
+<section class="osio putki" id="putki-opintopolku" role="tabpanel" aria-labelledby="ptab-opintopolku" data-putkipaneeli="opintopolku" style="padding-top:40px">
   <div class="sisa">
     <p class="ylaots">Putki 02 · Liidien nurturointi</p>
     <h2 id="h-opintopolku">Opintopolku: tekoäly markkinoinnin apuna</h2>
@@ -979,9 +1010,11 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
         </details>
       </div>
     </article>
+    <nav class="selaus" aria-label="Putkien selaus">
+<button type="button" data-putki="tervetuloa">← 01 Tervetuloa</button><button type="button" data-putki="selauksen-hylkays">03 Muistutus →</button>    </nav>
   </div>
 </section>
-<section class="osio putki vaalea" id="putki-selauksen-hylkays" aria-labelledby="h-selauksen-hylkays">
+<section class="osio putki" id="putki-selauksen-hylkays" role="tabpanel" aria-labelledby="ptab-selauksen-hylkays" data-putkipaneeli="selauksen-hylkays" style="padding-top:40px">
   <div class="sisa">
     <p class="ylaots">Putki 03 · Selauksen hylkäys (hylätyn ostoskorin vastine)</p>
     <h2 id="h-selauksen-hylkays">Jäikö kesken? Sivutarkastaja-muistutus</h2>
@@ -1192,9 +1225,11 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
         </details>
       </div>
     </article>
+    <nav class="selaus" aria-label="Putkien selaus">
+<button type="button" data-putki="opintopolku">← 02 Opintopolku</button><button type="button" data-putki="kayton-jalkeen">04 Kokeilun jälkeen →</button>    </nav>
   </div>
 </section>
-<section class="osio putki " id="putki-kayton-jalkeen" aria-labelledby="h-kayton-jalkeen">
+<section class="osio putki" id="putki-kayton-jalkeen" role="tabpanel" aria-labelledby="ptab-kayton-jalkeen" data-putkipaneeli="kayton-jalkeen" style="padding-top:40px">
   <div class="sisa">
     <p class="ylaots">Putki 04 · Käytön jälkeinen seuranta ja palautepyyntö</p>
     <h2 id="h-kayton-jalkeen">Kokeilun jälkeen: vinkit ja palaute</h2>
@@ -1399,9 +1434,11 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
         </details>
       </div>
     </article>
+    <nav class="selaus" aria-label="Putkien selaus">
+<button type="button" data-putki="selauksen-hylkays">← 03 Muistutus</button><button type="button" data-putki="uudelleenaktivointi">05 Uudelleenaktivointi →</button>    </nav>
   </div>
 </section>
-<section class="osio putki vaalea" id="putki-uudelleenaktivointi" aria-labelledby="h-uudelleenaktivointi">
+<section class="osio putki" id="putki-uudelleenaktivointi" role="tabpanel" aria-labelledby="ptab-uudelleenaktivointi" data-putkipaneeli="uudelleenaktivointi" style="padding-top:40px">
   <div class="sisa">
     <p class="ylaots">Putki 05 · Uudelleenaktivointi passiivisille tilaajille</p>
     <h2 id="h-uudelleenaktivointi">Uudelleenaktivointi ja listan siivous</h2>
@@ -1703,9 +1740,11 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
         </details>
       </div>
     </article>
+    <nav class="selaus" aria-label="Putkien selaus">
+<button type="button" data-putki="kayton-jalkeen">← 04 Kokeilun jälkeen</button><button type="button" data-putki="viikkokirje">06 Viikkokirje →</button>    </nav>
   </div>
 </section>
-<section class="osio putki " id="putki-viikkokirje" aria-labelledby="h-viikkokirje">
+<section class="osio putki" id="putki-viikkokirje" role="tabpanel" aria-labelledby="ptab-viikkokirje" data-putkipaneeli="viikkokirje" style="padding-top:40px">
   <div class="sisa">
     <p class="ylaots">Putki 06 · Toistuva uutiskirje</p>
     <h2 id="h-viikkokirje">Viikkokirje</h2>
@@ -1731,6 +1770,8 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
       </div>
     </div>
 
+    <nav class="selaus" aria-label="Putkien selaus">
+<button type="button" data-putki="uudelleenaktivointi">← 05 Uudelleenaktivointi</button>    </nav>
   </div>
 </section>
 
@@ -1778,8 +1819,31 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
     tilaRivi.textContent = mika + ' kopioitu leikepöydälle.';
     clearTimeout(tilaRivi._t); tilaRivi._t = setTimeout(()=>tilaRivi.textContent='', 4000);
   }
+  const ptabit = [...document.querySelectorAll('#valikko [role=tab]')];
+  function naytaPutki(id, siirry){
+    const tab = document.getElementById('ptab-' + id); if (!tab) return;
+    ptabit.forEach(b => { b.setAttribute('aria-selected', b === tab); b.tabIndex = b === tab ? 0 : -1; });
+    document.querySelectorAll('[data-putkipaneeli]').forEach(p => p.hidden = p.dataset.putkipaneeli !== id);
+    tab.scrollIntoView({block:'nearest', inline:'nearest'});
+    if (siirry) document.getElementById('putket').scrollIntoView({block:'start'});
+  }
+  ptabit.forEach(b => {
+    b.addEventListener('click', () => { const id = b.id.slice(5); naytaPutki(id); history.replaceState(null, '', id === 'yleis' ? '#putket' : '#putki-' + id); });
+    b.addEventListener('keydown', e => {
+      if (!['ArrowRight','ArrowLeft','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      let i = ptabit.indexOf(b);
+      i = e.key === 'Home' ? 0 : e.key === 'End' ? ptabit.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : ptabit.length - 1)) % ptabit.length;
+      ptabit[i].focus(); ptabit[i].click();
+    });
+  });
+  document.querySelectorAll('[data-putki]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); const id = a.dataset.putki;
+    naytaPutki(id, true); history.replaceState(null, '', id === 'yleis' ? '#putket' : '#putki-' + id);
+  }));
   function avaa(id, siirry){
     const tab = document.getElementById('tab-' + id); if (!tab) return;
+    naytaPutki(tab.dataset.ryhma);
     const ryhma = tab.dataset.ryhma;
     document.querySelectorAll('[role=tab][data-ryhma="'+ryhma+'"]').forEach(b => b.setAttribute('aria-selected', b === tab));
     document.querySelectorAll('[role=tabpanel][data-ryhma="'+ryhma+'"]').forEach(p => p.hidden = p.id !== 'v-' + id);
@@ -1795,7 +1859,14 @@ Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
     });
   });
   document.querySelectorAll('[data-avaa]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); avaa(a.dataset.avaa, true); history.replaceState(null, '', '#v-' + a.dataset.avaa); }));
-  if (location.hash.startsWith('#v-')) avaa(location.hash.slice(3), true);
+  function hashista(){
+    const h = location.hash;
+    if (h.startsWith('#v-')) avaa(h.slice(3), true);
+    else if (h.startsWith('#putki-')) naytaPutki(h.slice(7), true);
+    else naytaPutki('yleis');
+  }
+  hashista();
+  window.addEventListener('hashchange', hashista);
 
   document.querySelectorAll('.viestikortti').forEach(k => {
     const tila = k.querySelector('.tila'), img = k.querySelector('.esikatselu img'), laatikko = k.querySelector('.esikatselu');

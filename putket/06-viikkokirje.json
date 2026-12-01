@@ -2,6 +2,7 @@
   "id": "viikkokirje",
   "numero": "06",
   "nimi": "Viikkokirje",
+  "valilehti": "Viikkokirje",
   "tyyppi": "Toistuva uutiskirje",
   "lappu": "Toistuva",
   "lyhyesti": "Joka maanantai uusi kirje LohiAI-sivuston sisällöstä. Kirjeet tehdään omassa projektissaan.",

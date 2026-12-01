@@ -2,6 +2,7 @@
   "id": "selauksen-hylkays",
   "numero": "03",
   "nimi": "Jäikö kesken? Sivutarkastaja-muistutus",
+  "valilehti": "Muistutus",
   "tyyppi": "Selauksen hylkäys (hylätyn ostoskorin vastine)",
   "lappu": "Selauksen hylkäys",
   "lyhyesti": "Kaksi muistutusta tilaajalle, joka tutustui Sivutarkastajaan mutta ei vielä kokeillut sitä.",

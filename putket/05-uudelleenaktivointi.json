@@ -2,6 +2,7 @@
   "id": "uudelleenaktivointi",
   "numero": "05",
   "nimi": "Uudelleenaktivointi ja listan siivous",
+  "valilehti": "Uudelleenaktivointi",
   "tyyppi": "Uudelleenaktivointi passiivisille tilaajille",
   "lappu": "Uudelleenaktivointi",
   "lyhyesti": "Kolme viestiä tilaajalle, joka ei ole avannut kirjeitä 90 päivään. Lopuksi passiiviset poistetaan listalta.",
