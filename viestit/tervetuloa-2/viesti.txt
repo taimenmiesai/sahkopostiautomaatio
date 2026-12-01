@@ -1,0 +1,32 @@
+LohiAI – Tervetuloa-sarja
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/tervetuloa-2/viesti.html
+
+TIIMI PROJEKTIEN TAKANA
+Viisi agenttia, viisi tehtävää
+
+Hei --first_name--! Projekteissani työskentelee viisi tekoälyagenttia, ja jokaisella on oma selkeä tehtävänsä.
+
+Nimet on lainattu ihmisiltä, joiden tarina sopii agentin työhön. Kun tehtävät on jaettu nimetyille agenteille, on helppo hahmottaa, kuka tekee mitäkin.
+
+Tässä tiimi
+1. Sherlock seuraa kilpailijoiden tuotteita, hintoja ja kampanjoita.
+2. John Dalton tarkastaa verkkosivujen saavutettavuuden ja löydettävyyden.
+3. Tove rakentaa ja ylläpitää LohiAI-sivustoa: sekä sanat että kuvat.
+4. Zuckerberg tekee sivuston sisällöstä somemainoksia Metan kanaviin.
+5. Stefu hoitaa Custobarin sähköpostit ja asiakasdatan, myös tämän viestin.
+
+Yhteinen sääntö: mitään ei julkaista ilman hyväksyntääni. Agentit tekevät raskaan työn, ja ihminen päättää viimeisen sanan.
+
+Tutustu agentteihin: https://lohiai.wordpress.com/projektit/?utm_source=automaatio&utm_medium=email&utm_campaign=tervetuloa&utm_content=tervetuloa-2-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Daltonin nimen takana on hyvä tarina: John Dalton oli itse värisokea ja kuvasi ilmiön ensimmäisenä tieteellisesti vuonna 1794.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com

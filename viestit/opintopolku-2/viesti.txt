@@ -1,0 +1,32 @@
+LohiAI – Opintopolku: tekoäly markkinoinnin apuna
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/opintopolku-2/viesti.html
+
+OPINTOPOLKU · OSA 2/4
+Kone tekee, ihminen julkaisee
+
+Hei --first_name--! Toinen osa kertoo, miten toistuvat työt siirtyvät automaatiolle ja miksi julkaisupäätös jää silti ihmiselle.
+
+Ensimmäinen automaatio vertaa kelojen hintoja kolmessa verkkokaupassa. Se poimii suurimmat hintaerot ja tekee niistä mainokset, joiden mainosväite tarkistetaan joka ajossa.
+
+Näin ajo etenee
+1. Klo 6 ajastettu ajo käynnistyy.
+2. Hinnat haetaan omasta kaupasta ja kahdelta kilpailijalta.
+3. EAN-koodit yhdistävät 243 yhteistä tuotetta.
+4. Lakitarkistus vertaa alimpaan hintaan 30 päivän ajalta.
+5. Mainokset tallentuvat valmiina Driveen.
+
+Opittua: automaatio voi tehdä työn valmiiksi, mutta julkaisupäätös kannattaa jättää ihmiselle.
+
+Lue automaatioista: https://lohiai.wordpress.com/?utm_source=automaatio&utm_medium=email&utm_campaign=opintopolku&utm_content=opintopolku-2-cta#vaihe-9
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Hintavertailusta kasvoi myöhemmin oma projekti: Kilpailijavertailu: https://taimenmiesai.github.io/kilpailijavertailu/ vertaa kolmen kalastusvälinekaupan etusivuja, kampanjoita ja hintoja.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com

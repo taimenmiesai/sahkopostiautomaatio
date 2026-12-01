@@ -1,0 +1,207 @@
+{
+  "yhteenveto": {
+    "ok": 29,
+    "varoitus": 4,
+    "virhe": 0
+  },
+  "tarkastukset": [
+    {
+      "tila": "ok",
+      "ryhma": "Aiherivi",
+      "nimi": "Aiherivin pituus",
+      "tieto": "35 merkkiä (tavoite 30–50, paras n. 42)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Aiherivi",
+      "nimi": "Esikatselutekstin pituus",
+      "tieto": "94 merkkiä (tavoite 80–100)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Aiherivi",
+      "nimi": "Esikatseluteksti täydentää aiheriviä",
+      "tieto": "Ei toista aiheriviä"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Aiherivi",
+      "nimi": "Ei huutoa",
+      "tieto": "Ei CAPS-sanoja eikä huutomerkkejä"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Tekniikka",
+      "nimi": "HTML:n koko (Gmailin 102 kt raja)",
+      "tieto": "21.8 kt"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Sisältö",
+      "nimi": "Tekstipainotteinen viesti",
+      "tieto": "Ei pääkuvaa: viesti toimii myös, kun kuvat on estetty"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Sisältö",
+      "nimi": "Yksi pää-CTA",
+      "tieto": "1 bulletproof-nappi(a), muut linkit tekstilinkkeinä"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Sisältö",
+      "nimi": "CTA kertoo hyödyn",
+      "tieto": "”Katso kaikki projektit” (verbi + hyöty, ei ”Klikkaa tästä”)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Toimitettavuus",
+      "nimi": "Kuva/teksti-tasapaino",
+      "tieto": "165 sanaa tekstiä, 0 kuva(a)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kuvien alt-tekstit",
+      "tieto": "Ei kuvia"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Linkit",
+      "nimi": "Linkit ovat https- tai mailto-muotoisia",
+      "tieto": "17 linkkiä"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Mittaus",
+      "nimi": "UTM-seuranta omissa linkeissä",
+      "tieto": "8/8 linkissä utm_campaign=tervetuloa"
+    },
+    {
+      "tila": "varoitus",
+      "ryhma": "Mittaus",
+      "nimi": "Linkkitagit Custobariin",
+      "tieto": "Lisää Custobarin automaatioon linkin klikkauksesta tagi: kiinnostus_automaatiot, kiinnostus_seo, kiinnostus_mainonta"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Rakenne",
+      "nimi": "Avaa selaimessa -linkki",
+      "tieto": "Ylhäällä, Custobarin tagi --weblink--"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Rakenne",
+      "nimi": "Custobar-kirjemoduulit (Drive)",
+      "tieto": "7 moduulia: Header, Text, Title, Title + text + button, Footer"
+    },
+    {
+      "tila": "varoitus",
+      "ryhma": "Rakenne",
+      "nimi": "Etunimen varmistus",
+      "tieto": "Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kontrasti: Leipäteksti",
+      "tieto": "15.9:1 (vaatimus 4.5:1)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kontrasti: Nappi (valkoinen teksti)",
+      "tieto": "4.9:1 (vaatimus 4.5:1)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kontrasti: Linkit ja yläotsikot",
+      "tieto": "4.9:1 (vaatimus 4.5:1)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla",
+      "tieto": "4.6:1 (vaatimus 4.5:1)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kontrasti: AI-ribboni",
+      "tieto": "5.9:1 (vaatimus 4.5:1)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kontrasti: Footerin pienet tekstit",
+      "tieto": "9.7:1 (vaatimus 4.5:1)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Kontrasti: Avaa selaimessa",
+      "tieto": "5.8:1 (vaatimus 4.5:1)"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Saavutettavuus",
+      "nimi": "Värisokeus",
+      "tieto": "Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Lainsäädäntö",
+      "nimi": "Maksuton peruutuslinkki",
+      "tieto": "--unsubscribe_link--"
+    },
+    {
+      "tila": "varoitus",
+      "ryhma": "Lainsäädäntö",
+      "nimi": "Tilausasetukset (preference center)",
+      "tieto": "Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu"
+    },
+    {
+      "tila": "varoitus",
+      "ryhma": "Lainsäädäntö",
+      "nimi": "Linkki tietosuojaselosteeseen",
+      "tieto": "Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Lainsäädäntö",
+      "nimi": "Lähettäjän nimi ja yhteystiedot",
+      "tieto": "Juha Salonen · LohiAI, taimenmies@gmail.com"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Lainsäädäntö",
+      "nimi": "Kerrotaan, miksi viesti tulee",
+      "tieto": "Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen."
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Teksti",
+      "nimi": "Roskapostisanat",
+      "tieto": "Ei löytynyt"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Teksti",
+      "nimi": "Kirjoitusasu (Kielitoimiston ohjeet)",
+      "tieto": "Lainausmerkit, viivat ja kellonajat kunnossa"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Teksti",
+      "nimi": "Lyhyet kappaleet",
+      "tieto": "Enintään 2–3 virkettä per kappale"
+    },
+    {
+      "tila": "ok",
+      "ryhma": "Toimitettavuus",
+      "nimi": "Tekstiversio",
+      "tieto": "viesti.txt luotu"
+    }
+  ]
+}

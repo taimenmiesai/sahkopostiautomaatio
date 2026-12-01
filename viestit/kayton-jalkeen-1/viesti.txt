@@ -1,0 +1,28 @@
+LohiAI – Kokeilun jälkeen: vinkit ja palaute
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/kayton-jalkeen-1/viesti.html
+
+KIITOS, ETTÄ KOKEILIT
+Raportista korjauslistaksi
+
+Hei --first_name--! Kiitos, että kokeilit Sivutarkastajaa. Tässä kolme vinkkiä, joilla raportista on eniten hyötyä.
+
+Kolme vinkkiä
+1. Aloita kontrasteista: tekstin ja taustan kontrastin pitää olla vähintään 4,5:1, isolla tekstillä 3:1.
+2. Katso värisokean näkymä: tieto ei saa olla pelkän värin varassa, joten alleviivaa esimerkiksi linkit.
+3. Tarkasta uudelleen korjausten jälkeen: arkisto näyttää, paraneeko tulos.
+
+Muista myös löydettävyys: SEO- ja GEO-osio kertoo, löytyykö sivu hakukoneista ja tekoälyjen vastauksista.
+
+Avaa Sivutarkastaja: https://sivutarkastaja.onrender.com/
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Raportin voi jakaa linkillä tai tallentaa PDF:ksi. Se on kätevä tapa näyttää korjauslista myös sivuston tekijälle.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com

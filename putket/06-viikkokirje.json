@@ -1,0 +1,48 @@
+{
+  "id": "viikkokirje",
+  "numero": "06",
+  "nimi": "Viikkokirje",
+  "tyyppi": "Toistuva uutiskirje",
+  "lappu": "Toistuva",
+  "lyhyesti": "Joka maanantai uusi kirje LohiAI-sivuston sisällöstä. Kirjeet tehdään omassa projektissaan.",
+  "kuvaus": "Viikkokirje on putkista ainoa, joka ei reagoi tilaajan tekemisiin vaan lähtee ajastettuna kaikille. Kirje kootaan joka viikko sivuston sisällöstä, ja pääkuvaksi tulee viikon mainoskuva Metamainonta-kansiosta. Valmiit kirjeet, HTML-koodi ja tarkastukset ovat viikkokirjesivulla.",
+  "laukaisija": "Ajastus: maanantaisin. Ajastettu tehtävä tekee kirjeen valmiiksi, ja Juha tarkistaa ja lähettää sen.",
+  "tavoite": "Pitää tilaajat ajan tasalla ja tuoda kävijöitä aikajanalle.",
+  "kohderyhma": "Kaikki tilaajat, paitsi tervetulosarjaa juuri saavat ja tagin tahti_kuukausi valinneet.",
+  "poistuminen": [
+    "Tilaaja perui tilauksen.",
+    "Tilaaja valitsi harvemman tahdin (tahti_kuukausi): saa vain isot uutiset."
+  ],
+  "mittarit": [
+    "Avaus- ja klikkausprosentti viikoittain",
+    "Klikkaukset aikajanalle (UTM)",
+    "Peruutukset per kirje"
+  ],
+  "custobar": [
+    "Kampanja → HTML-koodi viikkokirjesivulta Kopioi HTML-koodi -napilla.",
+    "Kohderyhmästä pois: tervetulosarjassa olevat ja tagi tahti_kuukausi."
+  ],
+  "ulkoinen": {
+    "teksti": "Avaa viikkokirjeet",
+    "url": "https://taimenmiesai.github.io/sahkoposti/"
+  },
+  "vaiheet": [
+    {
+      "otsikko": "Sisältö",
+      "teksti": "Viikon uutiset haetaan LohiAI-sivustolta"
+    },
+    {
+      "otsikko": "Kirje",
+      "teksti": "Pääkuva ja teksti esikatseluun tietokoneelle ja puhelimelle"
+    },
+    {
+      "otsikko": "Lähetystiedot",
+      "teksti": "Otsikko, esikatseluteksti ja tekstiversio valmiina"
+    },
+    {
+      "otsikko": "Tarkastukset",
+      "teksti": "Tarkistus ennen lähetystä, kirje tallentuu arkistoon"
+    }
+  ],
+  "viestit": []
+}

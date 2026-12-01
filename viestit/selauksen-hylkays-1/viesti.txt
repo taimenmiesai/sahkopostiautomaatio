@@ -1,0 +1,31 @@
+LohiAI – Jäikö kesken? Sivutarkastaja-muistutus
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/selauksen-hylkays-1/viesti.html
+
+SIVUTARKASTAJA
+Yksi osoite, neljä tarkastusta
+
+Hei --first_name--! Kävit hiljattain tutustumassa Sivutarkastajaan. Tarkastukseen tarvitaan vain sivun osoite.
+
+Sivutarkastaja tarkastaa minkä tahansa julkisen verkkosivun. Raportin voi jakaa linkillä tai tallentaa PDF:ksi, ja jokainen tarkastus tallentuu arkistoon.
+
+Mitä tarkastus kertoo
+1. Kontrastit WCAG 2.2 -vaatimuksia vasten.
+2. Värisokeus: miltä sivu näyttää värisokean silmin.
+3. Selkolukuisuus: kuinka helppoa tekstiä on lukea.
+4. SEO ja GEO: löytyykö sivu hauista ja tekoälyjen vastauksista.
+
+Mitä hyötyä? Korjattavat asiat näkyvät listana, ja arkistosta voi todeta, että korjaukset tehosivat.
+
+Tarkasta sivusi: https://sivutarkastaja.onrender.com/
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Sivutarkastajaa pyörittää John Dalton -agentti. Nimi tulee luonnontieteilijältä, joka kuvasi värisokeuden ensimmäisenä tieteellisesti.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com

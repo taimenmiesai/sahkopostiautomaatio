@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LohiAI – sähköpostiautomaatiot</title>
+<meta name="description" content="LohiAI-sähköpostiautomaatiot: 6 valmista automaatioputkea ja 14 viestiä Custobariin. Tervetuloviestit, opintopolku, muistutukset, palaute, uudelleenaktivointi ja viikkokirje.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23F57C00'/%3E%3C/svg%3E">
+<style>
+  :root{--tumma:#21231E;--teksti:#454545;--harmaa:#656565;--oranssi:#F57C00;--oranssi-tumma:#B35600;--oranssi-vaalea:#FFB74D;--lammin:#FFF6EB;--reuna:#EBEBF3;--vaalea:#FAFFF7;--ok:#1B5E20;--ok-tausta:#E8F5E9;--varo:#8A5300;--virhe:#B3261E}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;font-family:Helvetica,Arial,sans-serif;color:var(--tumma);background:#fff;line-height:1.55;font-size:17px}
+  a{color:var(--oranssi-tumma)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tumma);outline-offset:2px}
+  .ribboni{background:var(--oranssi);color:var(--tumma);text-align:center;font-weight:800;padding:12px 16px;font-size:clamp(.9rem,2.5vw,1.05rem);line-height:1.35}
+  .ribboni a{color:inherit}
+  .sisa{max-width:1140px;margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid var(--reuna)}
+  .ylapalkki{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:12px 20px;flex-wrap:wrap}
+  .brandi{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tumma)}
+  .piste{width:16px;height:16px;border-radius:50%;background:var(--oranssi);flex:none}
+  .brandi b{font-size:20px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.15}
+  .brandi small{color:var(--harmaa);font-size:12.5px}
+  nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+  nav a{color:var(--tumma);font-weight:700;text-decoration:none;font-size:.95rem;padding:6px 0}
+  nav a:hover{text-decoration:underline}
+
+  .kansi{position:relative;min-height:520px;display:flex;align-items:center;color:#fff;background:#171914 url(kuvat/mainoskoneisto.jpg) center/cover no-repeat;padding:80px 0}
+  .kansi::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,20,.9) 0%,rgba(23,25,20,.66) 50%,rgba(23,25,20,.2) 100%)}
+  .kansi .sisa{position:relative;width:100%}
+  .kansi .ryhma{border-left:6px solid var(--oranssi);padding-left:28px;max-width:660px}
+  .kansi .ylaots{color:var(--oranssi-vaalea)}
+  .kansi .ylaots a{color:inherit}
+  .kansi h1{font-size:clamp(1.6rem,5vw,3.1rem);line-height:1.08;margin:12px 0 16px;font-weight:800;letter-spacing:-.01em}
+  .kansi p.iso{font-size:1.2rem;margin:0 0 24px}
+  .pilleri{display:inline-block;background:var(--oranssi);color:var(--tumma);font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none;min-height:44px}
+  .pilleri:hover{background:var(--oranssi-vaalea)}
+
+  .osio{padding:72px 0}
+  .osio.vaalea{background:var(--vaalea)}
+  .osio.tumma{background:var(--tumma);color:#fff}
+  .ylaots{margin:0;color:var(--oranssi-tumma);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  .tumma .ylaots{color:var(--oranssi-vaalea)}
+  h2{margin:8px 0 12px;font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;line-height:1.1}
+  h3{font-weight:800;line-height:1.25}
+  h1,h2,h3{overflow-wrap:break-word}
+  .ingressi{color:var(--teksti);font-size:1.1rem;max-width:760px;margin:0 0 14px}
+  .himmea{color:var(--harmaa)}
+
+  .lyhyesti{display:flex;flex-wrap:wrap;gap:32px}
+  .lyhyesti > div:first-child{flex:2 1 420px;min-width:0}
+  .projektikortti{flex:1 1 260px;min-width:0;background:var(--vaalea);border:1px solid var(--reuna);border-top:6px solid var(--oranssi);border-radius:12px;padding:20px}
+  .projektikortti dl{margin:0;color:var(--teksti);font-size:.95rem}
+  .projektikortti dt{font-weight:800;color:var(--tumma)}
+  .projektikortti dd{margin:0 0 10px}
+
+  .kortit{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px}
+  .kortti{flex:1 1 220px;min-width:0;background:#fff;border:1px solid var(--reuna);border-top:6px solid var(--oranssi);border-radius:12px;padding:24px}
+  .kortti h3{margin:0 0 8px;font-size:1.2rem}
+  .kortti p{margin:0;color:var(--harmaa)}
+
+  .putkikortit{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:24px}
+  .putkikortti{display:flex;flex-direction:column;background:#fff;border:1px solid var(--reuna);border-top:6px solid var(--oranssi);border-radius:12px;padding:24px;text-decoration:none;color:inherit}
+  .putkikortti:hover{border-color:var(--oranssi-vaalea);border-top-color:var(--oranssi)}
+  .putkikortti .rivi{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .numero{margin:0;color:var(--oranssi-tumma);font-size:1.5rem;font-weight:800;line-height:1}
+  .lappu{background:var(--lammin);color:var(--oranssi-tumma);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;text-align:right}
+  .putkikortti h3{margin:14px 0 8px;font-size:1.25rem}
+  .putkikortti p{margin:0 0 14px;color:var(--harmaa)}
+  .putkikortti .lisa{margin-top:auto;font-weight:800;color:var(--oranssi-tumma)}
+
+  .putki{scroll-margin-top:12px}
+  .putki-yla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+  @media (max-width:880px){.putki-yla{grid-template-columns:1fr}}
+  .kulku{list-style:none;margin:0;padding:0}
+  .kulku li{position:relative;padding:0 0 18px 34px}
+  .kulku li::before{content:"";position:absolute;left:8px;top:22px;bottom:-2px;width:2px;background:var(--reuna)}
+  .kulku li:last-child::before{display:none}
+  .kulku li::after{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--oranssi)}
+  .kulku li.laukaisija::after{background:var(--oranssi)}
+  .kulku li.loppu::after{background:var(--tumma);border-color:var(--tumma)}
+  .kulku .pieni{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--oranssi-tumma)}
+  .kulku .ajoitus{display:block;font-size:.9rem;color:var(--harmaa)}
+  .kulku b{display:block}
+  .kulku a{font-weight:700}
+  .tiedot{background:#fff;border:1px solid var(--reuna);border-radius:12px;padding:20px 22px}
+  .osio.vaalea .tiedot,.osio.vaalea .viestikortti{background:#fff}
+  .tiedot h3{margin:0 0 4px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oranssi-tumma)}
+  .tiedot p,.tiedot ul{margin:0 0 14px;color:var(--teksti);font-size:.97rem}
+  .tiedot ul{padding-left:20px}
+  .tiedot li{margin:2px 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--tumma);min-height:32px}
+  .huomio{background:var(--lammin);border-left:6px solid var(--oranssi);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0 0;color:var(--teksti);font-size:.95rem}
+
+  .valilehdet{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 16px}
+  .valilehdet button{font:inherit;font-size:.95rem;font-weight:700;border:2px solid var(--reuna);background:#fff;color:var(--tumma);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;text-align:left}
+  .valilehdet button[aria-selected="true"]{background:var(--tumma);border-color:var(--tumma);color:#fff}
+  .valilehdet button small{display:block;font-weight:400;font-size:.8rem;opacity:.85}
+  .viestikortti{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;background:var(--vaalea);border:1px solid var(--reuna);border-radius:14px;padding:20px;margin-bottom:24px}
+  @media (max-width:880px){.viestikortti{grid-template-columns:1fr}}
+  .js .viestikortti[hidden]{display:none}
+  .esikatselu{background:#F4F4F4;border-radius:10px;padding:12px;text-align:center}
+  .esikatselu img{max-width:100%;height:auto;display:inline-block;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+  .esikatselu.mobiili img{max-width:390px;width:100%}
+  .esikatselu .kehys{max-height:900px;overflow:auto;border-radius:6px}
+  .valitsin{display:inline-flex;border:1px solid var(--reuna);border-radius:999px;padding:3px;background:#fff;margin-bottom:10px}
+  .valitsin button{font:inherit;font-size:.9rem;border:0;min-height:36px;padding:6px 14px;border-radius:999px;background:transparent;color:var(--teksti);font-weight:700;cursor:pointer}
+  .valitsin button[aria-pressed="true"]{background:var(--tumma);color:#fff}
+  .meta{margin:0}
+  .meta dt{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--harmaa);margin-top:14px}
+  .meta dt:first-child{margin-top:0}
+  .meta dd{margin:4px 0 0;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+  .meta dd span{font-weight:700}
+  .nappi{font:inherit;font-weight:700;border-radius:8px;cursor:pointer;min-height:44px;padding:10px 18px;border:2px solid var(--oranssi-tumma);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:.95rem}
+  .nappi.paa{background:var(--oranssi-tumma);color:#fff}
+  .nappi.paa:hover{background:#8F4500;border-color:#8F4500}
+  .nappi.toissa{background:#fff;color:var(--oranssi-tumma)}
+  .nappi.toissa:hover{background:var(--lammin)}
+  .nappi.pieni{min-height:36px;padding:4px 12px;font-size:.85rem;flex:none}
+  .toiminnot{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+  .tila{min-height:1.5em;font-weight:700;color:var(--ok);margin:6px 0 0;font-size:.95rem}
+  .laskuri{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+  .merkki{border-radius:999px;padding:4px 12px;font-weight:700;font-size:.85rem}
+  .m-ok{background:var(--ok-tausta);color:var(--ok)} .m-varoitus{background:var(--lammin);color:var(--varo)} .m-virhe{background:#FDECEA;color:var(--virhe)}
+  .tarkastukset{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
+  .tarkastukset li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0;border-top:1px solid var(--reuna)}
+  .tarkastukset li small{grid-column:2;color:var(--harmaa)}
+  .ikoni{font-size:.7rem;font-weight:800;border-radius:6px;padding:2px 6px;text-transform:uppercase;align-self:start}
+  .i-ok{background:var(--ok-tausta);color:var(--ok)} .i-varoitus{background:var(--lammin);color:var(--varo)} .i-virhe{background:#FDECEA;color:var(--virhe)}
+  pre.tekstiversio{white-space:pre-wrap;word-break:break-word;font-size:.85rem;background:#fff;border:1px solid var(--reuna);border-radius:8px;padding:12px;max-height:340px;overflow:auto}
+
+  .vaiheet{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+  .vaiheet .kortti{flex:1 1 200px}
+
+  .ukk{max-width:760px}
+  .ukk h3{margin:24px 0 6px;font-size:1.15rem}
+  .ukk p{margin:0;color:var(--harmaa)}
+  .kaista{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+  .kaista > div:first-child{flex:2 1 320px}
+  .kaista > div:last-child{flex:1 1 200px}
+
+  footer{background:var(--tumma);color:#C9CBC4;padding:36px 0;font-size:.95rem;border-top:1px solid #3A3D35}
+  footer .sisa{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+  footer .ots{color:var(--oranssi-vaalea);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 6px}
+  footer p{margin:0}
+  footer a{color:#fff}
+  .piilo{position:absolute;left:-9999px;width:1px;height:1px}
+</style>
+</head>
+<body>
+<div class="ribboni">🤖 Tämä sivusto ja viestit on <a href="https://lohiai.wordpress.com/liitannaiset/">tehty kokonaan tekoälyllä</a>: tekstit, kuvat ja ulkoasu</div>
+<header>
+  <div class="ylapalkki" style="max-width:1140px;margin:0 auto">
+    <a class="brandi" href="https://lohiai.wordpress.com/"><span class="piste" aria-hidden="true"></span><span><b>LohiAI</b><small>Sähköpostiautomaatiot · tekoälymatka 14.11.2026 alkaen</small></span></a>
+    <nav aria-label="Päävalikko"><a href="https://lohiai.wordpress.com/">Aikajana</a><a href="https://lohiai.wordpress.com/projektit/">Projektit</a><a href="https://taimenmiesai.github.io/sahkoposti/">Viikkokirjeet</a><a href="https://lohiai.wordpress.com/minusta/">Minusta</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="kansi" aria-labelledby="h1">
+  <div class="sisa">
+    <div class="ryhma">
+      <p class="ylaots"><a href="https://lohiai.wordpress.com/projektit/">Projektit</a> › Sähköpostiautomaatiot</p>
+      <h1 id="h1">Sähköpostiautomaatiot: valmiit putket Custobariin</h1>
+      <p class="iso">6 yleisintä automaatioputkea ja 14 valmista viestiä LohiAI-sivuston sisällöstä. Jokainen viesti on tarkastettu, ja HTML-koodi kopioituu yhdellä painalluksella.</p>
+      <a class="pilleri" href="#putket">Katso putket ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="osio" aria-labelledby="h-lyhyesti">
+  <div class="sisa lyhyesti">
+    <div>
+      <p class="ylaots">Lyhyesti</p>
+      <h2 id="h-lyhyesti">Mitä sähköpostiautomaatiot ovat?</h2>
+      <p class="ingressi"><strong>Sähköpostiautomaatio lähettää viestin automaattisesti sen perusteella, mitä tilaaja tekee:</strong> tilaa uutiskirjeen, tutustuu palveluun, kokeilee sitä tai on pitkään passiivinen. Jokaisessa putkessa on kolme osaa: laukaisija, työnkulku ja personointi.</p>
+      <p class="himmea">Tälle sivulle Stefu-agentti on koonnut yleisimmät putket LohiAI-sivuston aineistosta. Viestien sisältö tulee <a href="https://lohiai.wordpress.com/">aikajanalta</a> ja <a href="https://lohiai.wordpress.com/projektit/">projekteista</a>, ja ulkoasu on sama kuin <a href="https://taimenmiesai.github.io/sahkoposti/">viikkokirjeessä</a>. Mitään ei lähetetä automaattisesti: putket rakennetaan Custobariin ja testataan ensin.</p>
+    </div>
+    <aside class="projektikortti" aria-label="Projektikortti">
+      <p class="ylaots" style="font-size:.75rem;margin-bottom:10px">Projektikortti</p>
+      <dl>
+        <dt>Tila</dt><dd>Valmis tarkistettavaksi</dd>
+        <dt>Lisätty</dt><dd>1.12.2026</dd>
+        <dt>Putkia ja viestejä</dt><dd>6 putkea, 14 viestiä</dd>
+        <dt>Agentti</dt><dd>Stefu (Custobar)</dd>
+        <dt>Aiheet</dt><dd>Sähköposti, Custobar, automaatio</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="osio vaalea" aria-labelledby="h-toimii">
+  <div class="sisa">
+    <p class="ylaots">Näin se toimii</p>
+    <h2 id="h-toimii">Miten putki syntyy?</h2>
+    <div class="kortit">
+      <div class="kortti"><h3>1. Laukaisija</h3><p>Mikä käynnistää putken: tilaus, klikkaus, sivukäynti, ajastus tai pitkä hiljaisuus.</p></div>
+      <div class="kortti"><h3>2. Ajoitus ja ehdot</h3><p>Odotukset viestien välillä ja ehdot, joilla tilaaja siirtyy eteenpäin tai poistuu putkesta.</p></div>
+      <div class="kortti"><h3>3. Viestit</h3><p>Sisältö LohiAI-sivustolta, yksi pää-CTA per viesti ja ulkoasu design-koosteen mukaan.</p></div>
+      <div class="kortti"><h3>4. Tarkastukset</h3><p>Aiherivi, kontrastit, linkit, UTM-seuranta ja lakisääteiset tiedot tarkastetaan ennen Custobaria.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="osio" id="putket" aria-labelledby="h-putket">
+  <div class="sisa">
+    <p class="ylaots">Automaatioputket</p>
+    <h2 id="h-putket">6 putkea tilaajan koko elinkaarelle</h2>
+    <p class="ingressi">Tervetulosta uudelleenaktivointiin. Valitse putki, niin näet sen kulun, viestit ja Custobar-asetukset.</p>
+    <div class="putkikortit">
+      <a class="putkikortti" href="#putki-tervetuloa">
+        <span class="rivi"><span class="numero">01</span><span class="lappu">Tervetulo</span></span>
+        <h3>Tervetuloa-sarja</h3>
+        <p>Kolme viestiä viidessä päivässä: kuka kirjoittaa, keitä tiimissä on ja mistä tilaaja haluaa kuulla lisää.</p>
+        <span class="lisa">3 viestiä →</span>
+      </a>
+      <a class="putkikortti" href="#putki-opintopolku">
+        <span class="rivi"><span class="numero">02</span><span class="lappu">Nurturointi</span></span>
+        <h3>Opintopolku: tekoäly markkinoinnin apuna</h3>
+        <p>Neljän viestin sarja, joka vie kiinnostuneen tilaajan liitännäisistä automaatioihin, mainontaan ja agentteihin.</p>
+        <span class="lisa">4 viestiä →</span>
+      </a>
+      <a class="putkikortti" href="#putki-selauksen-hylkays">
+        <span class="rivi"><span class="numero">03</span><span class="lappu">Selauksen hylkäys</span></span>
+        <h3>Jäikö kesken? Sivutarkastaja-muistutus</h3>
+        <p>Kaksi muistutusta tilaajalle, joka tutustui Sivutarkastajaan mutta ei vielä kokeillut sitä.</p>
+        <span class="lisa">2 viestiä →</span>
+      </a>
+      <a class="putkikortti" href="#putki-kayton-jalkeen">
+        <span class="rivi"><span class="numero">04</span><span class="lappu">Seuranta ja palaute</span></span>
+        <h3>Kokeilun jälkeen: vinkit ja palaute</h3>
+        <p>Kiitos ja kolme vinkkiä raportin lukemiseen, viikon päästä yksi palautekysymys.</p>
+        <span class="lisa">2 viestiä →</span>
+      </a>
+      <a class="putkikortti" href="#putki-uudelleenaktivointi">
+        <span class="rivi"><span class="numero">05</span><span class="lappu">Uudelleenaktivointi</span></span>
+        <h3>Uudelleenaktivointi ja listan siivous</h3>
+        <p>Kolme viestiä tilaajalle, joka ei ole avannut kirjeitä 90 päivään. Lopuksi passiiviset poistetaan listalta.</p>
+        <span class="lisa">3 viestiä →</span>
+      </a>
+      <a class="putkikortti" href="#putki-viikkokirje">
+        <span class="rivi"><span class="numero">06</span><span class="lappu">Toistuva</span></span>
+        <h3>Viikkokirje</h3>
+        <p>Joka maanantai uusi kirje LohiAI-sivuston sisällöstä. Kirjeet tehdään omassa projektissaan.</p>
+        <span class="lisa">Oma projekti →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="osio putki vaalea" id="putki-tervetuloa" aria-labelledby="h-tervetuloa">
+  <div class="sisa">
+    <p class="ylaots">Putki 01 · Tervetuloviestisarja</p>
+    <h2 id="h-tervetuloa">Tervetuloa-sarja</h2>
+    <p class="ingressi">Ensimmäinen ja tärkein automaatio. Uusi tilaaja saa heti viestin, joka kertoo, mistä LohiAI-matkassa on kyse ja mistä kannattaa aloittaa. Kolmas viesti kysyy yhdellä klikkauksella, mikä aihe kiinnostaa eniten, ja klikkaus ohjaa tilaajan oikeaan jatkoputkeen.</p>
+
+    <div class="putki-yla">
+      <div>
+        <h3 style="margin:0 0 14px;font-size:1.1rem">Putken kulku</h3>
+        <ol class="kulku">
+          <li class="laukaisija"><span class="pieni">Laukaisija</span><b>Uusi tilaaja antaa markkinointiluvan (uutiskirjeen tilauslomake).</b></li>
+          <li><span class="pieni">Viesti 1</span><a href="#v-tervetuloa-1" data-avaa="tervetuloa-1">Tervetuloa mukaan LohiAI-tekoälymatkalle</a><span class="ajoitus">Heti tilauksen jälkeen</span></li>
+          <li><span class="pieni">Viesti 2</span><a href="#v-tervetuloa-2" data-avaa="tervetuloa-2">Tutustu tiimiin: viisi tekoälyagenttia</a><span class="ajoitus">2 päivää viestin 1 jälkeen</span></li>
+          <li><span class="pieni">Viesti 3</span><a href="#v-tervetuloa-3" data-avaa="tervetuloa-3">Mistä aiheesta haluat kuulla lisää?</a><span class="ajoitus">3 päivää viestin 2 jälkeen</span></li>
+          <li class="loppu"><span class="pieni">Poistuu putkesta, kun</span><span class="ajoitus">Tilaaja perui tilauksen.</span><span class="ajoitus">Tilaaja on jo saanut tervetuloviestit aiemmin (ei uudelleen samalle osoitteelle).</span></li>
+        </ol>
+      </div>
+      <div class="tiedot">
+        <h3>Tavoite</h3><p>Esitellä LohiAI ja saada tilaaja kertomaan kiinnostuksensa ensimmäisen viikon aikana.</p>
+        <h3>Kohderyhmä</h3><p>Kaikki uudet tilaajat, joilla on voimassa oleva sähköpostilupa.</p>
+        <h3>Mittarit</h3><ul><li>Avausprosentti viesti kerrallaan (vertaa viikkokirjeeseen)</li><li>Klikkausprosentti ja CTA:n klikkaukset</li><li>Kiinnostuksen valinneiden osuus viestissä 3</li><li>Peruutukset ensimmäisen viikon aikana</li></ul>
+        <details><summary>Näin rakennat putken Custobariin</summary><ol style="margin:10px 0 0;padding-left:20px;color:var(--teksti);font-size:.95rem"><li style="margin:4px 0">Automaatio → Uusi automaatio → aloitusehdoksi ”Asiakas antaa sähköpostiluvan”.</li><li style="margin:4px 0">Lisää viestit 1–3 ja väliin odotukset 2 päivää ja 3 päivää.</li><li style="margin:4px 0">Viestin 3 kiinnostuslinkeille tagit kiinnostus_automaatiot, kiinnostus_seo ja kiinnostus_mainonta (linkin klikkaus → lisää tagi).</li><li style="margin:4px 0">Tagi käynnistää putken 02 Opintopolku.</li></ol></details>
+      </div>
+    </div>
+
+    <div class="valilehdet" role="tablist" aria-label="Tervetuloa-sarja: viestit">
+      <button type="button" role="tab" id="tab-tervetuloa-1" aria-controls="v-tervetuloa-1" aria-selected="true" data-ryhma="tervetuloa">Viesti 1<small>Heti tilauksen jälkeen</small></button>
+      <button type="button" role="tab" id="tab-tervetuloa-2" aria-controls="v-tervetuloa-2" aria-selected="false" data-ryhma="tervetuloa">Viesti 2<small>2 päivää viestin 1 jälkeen</small></button>
+      <button type="button" role="tab" id="tab-tervetuloa-3" aria-controls="v-tervetuloa-3" aria-selected="false" data-ryhma="tervetuloa">Viesti 3<small>3 päivää viestin 2 jälkeen</small></button>
+    </div>
+    <article class="viestikortti" id="v-tervetuloa-1" role="tabpanel" aria-labelledby="tab-tervetuloa-1" data-ryhma="tervetuloa" data-kansio="viestit/tervetuloa-1/">
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/tervetuloa-1/viesti.png" data-tyopoyta="viestit/tervetuloa-1/viesti.png" data-mobiili="viestit/tervetuloa-1/viesti-mobiili.png" alt="Kuva viestistä ”Kiva, että lähdit mukaan”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 1 · Heti tilauksen jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Kiva, että lähdit mukaan</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Tervetuloa mukaan LohiAI-tekoälymatkalle</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Kerron, mitä kirjeistä saat ja mistä kannattaa aloittaa – ensimmäinen askel vie pari minuuttia.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/tervetuloa-1/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Tervetuloa-sarja
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/tervetuloa-1/viesti.html
+
+TERVETULOA
+Kiva, että lähdit mukaan
+
+Hei --first_name--! Olen Juha ”Lohi” Salonen, ja opettelen hyödyntämään tekoälyä markkinoinnissa, datassa ja verkkosivuilla päivä kerrallaan.
+
+Matka alkoi 14.11.2026, kun otin Claude Pron käyttöön. Siitä lähtien olen kirjannut jokaisen vaiheen LohiAI-sivuston aikajanalle: mitä tehtiin, miten se toimii ja mitä sillä saavutetaan.
+
+Taustani on verkkokaupassa, CRM:ssä ja markkinointiautomaatiossa yli 20 vuoden ajalta. Siksi kirjeissä puhutaan ennen kaikkea siitä, miten tekoäly auttaa käytännön markkinointityössä.
+
+Tätä saat sähköpostiisi
+1. Viikkokirjeen kerran viikossa: uusimmat vaiheet ja projektit.
+2. Lyhyitä oppaita siitä, miten tekoäly on kytketty arjen työkaluihin.
+3. Vain tehtyä ja opittua: kerron asioista, joita olen oikeasti kokeillut.
+
+Hyvä aloituspaikka: aikajana näyttää koko matkan ensimmäisestä päivästä tähän hetkeen. Lukemiseen menee pari minuuttia.
+
+Katso aikajana: https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=tervetuloa&amp;utm_content=tervetuloa-1-cta
+
+----------------------------------------
+Mukavaa, että olet mukana,
+Juha
+
+P.S. Vastaa tähän viestiin ja kerro, mikä tekoälyssä sinua kiinnostaa eniten. Luen vastaukset itse.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>40 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>95 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>21.4 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Katso aikajana” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>188 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>juha.jpg 82 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>15 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>6/6 linkissä utm_campaign=tervetuloa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-tervetuloa-2" role="tabpanel" aria-labelledby="tab-tervetuloa-2" data-ryhma="tervetuloa" data-kansio="viestit/tervetuloa-2/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/tervetuloa-2/viesti.png" data-tyopoyta="viestit/tervetuloa-2/viesti.png" data-mobiili="viestit/tervetuloa-2/viesti-mobiili.png" alt="Kuva viestistä ”Viisi agenttia, viisi tehtävää”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 2 · 2 päivää viestin 1 jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Viisi agenttia, viisi tehtävää</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Tutustu tiimiin: viisi tekoälyagenttia</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Sherlock, John Dalton, Tove, Zuckerberg ja Stefu – jokaisella on oma tehtävänsä projekteissa.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/tervetuloa-2/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Tervetuloa-sarja
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/tervetuloa-2/viesti.html
+
+TIIMI PROJEKTIEN TAKANA
+Viisi agenttia, viisi tehtävää
+
+Hei --first_name--! Projekteissani työskentelee viisi tekoälyagenttia, ja jokaisella on oma selkeä tehtävänsä.
+
+Nimet on lainattu ihmisiltä, joiden tarina sopii agentin työhön. Kun tehtävät on jaettu nimetyille agenteille, on helppo hahmottaa, kuka tekee mitäkin.
+
+Tässä tiimi
+1. Sherlock seuraa kilpailijoiden tuotteita, hintoja ja kampanjoita.
+2. John Dalton tarkastaa verkkosivujen saavutettavuuden ja löydettävyyden.
+3. Tove rakentaa ja ylläpitää LohiAI-sivustoa: sekä sanat että kuvat.
+4. Zuckerberg tekee sivuston sisällöstä somemainoksia Metan kanaviin.
+5. Stefu hoitaa Custobarin sähköpostit ja asiakasdatan, myös tämän viestin.
+
+Yhteinen sääntö: mitään ei julkaista ilman hyväksyntääni. Agentit tekevät raskaan työn, ja ihminen päättää viimeisen sanan.
+
+Tutustu agentteihin: https://lohiai.wordpress.com/projektit/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=tervetuloa&amp;utm_content=tervetuloa-2-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Daltonin nimen takana on hyvä tarina: John Dalton oli itse värisokea ja kuvasi ilmiön ensimmäisenä tieteellisesti vuonna 1794.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 29</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>38 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>93 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>20.3 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstipainotteinen viesti</span><small>Ei pääkuvaa: viesti toimii myös, kun kuvat on estetty</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Tutustu agentteihin” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>177 sanaa tekstiä, 0 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>Ei kuvia</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>14 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>5/5 linkissä utm_campaign=tervetuloa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>7 moduulia: Header, Text, Title, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-tervetuloa-3" role="tabpanel" aria-labelledby="tab-tervetuloa-3" data-ryhma="tervetuloa" data-kansio="viestit/tervetuloa-3/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/tervetuloa-3/viesti.png" data-tyopoyta="viestit/tervetuloa-3/viesti.png" data-mobiili="viestit/tervetuloa-3/viesti-mobiili.png" alt="Kuva viestistä ”Kerro, mikä sinua kiinnostaa”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 3 · 3 päivää viestin 2 jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Kerro, mikä sinua kiinnostaa</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Mistä aiheesta haluat kuulla lisää?</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Valitse yksi kolmesta aiheesta, niin osaan lähettää sinulle juuri sinua kiinnostavia vinkkejä.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/tervetuloa-3/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Tervetuloa-sarja
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/tervetuloa-3/viesti.html
+
+YKSI KLIKKAUS
+Kerro, mikä sinua kiinnostaa
+
+Hei --first_name--! Viimeinen tervetuloviesti: yhdellä klikkauksella kerrot, mistä haluat kuulla lisää.
+
+Klikkaus tallentuu kiinnostukseksi, ja sen perusteella saat jatkossa osuvampia viestejä. Mitään lomaketta ei tarvitse täyttää.
+
+Valitse aihe
+• Markkinoinnin automaatiot ja uutiskirjeet: https://lohiai.wordpress.com/projektit/viikkokirjeet/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=tervetuloa&amp;utm_content=tervetuloa-3-valinta-kiinnostus_automaatiot
+• Saavutettavuus, SEO ja GEO: https://lohiai.wordpress.com/projektit/sivutarkastaja/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=tervetuloa&amp;utm_content=tervetuloa-3-valinta-kiinnostus_seo
+• Somemainonta ja kampanjat: https://lohiai.wordpress.com/projektit/metamainonta-simulaattori/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=tervetuloa&amp;utm_content=tervetuloa-3-valinta-kiinnostus_mainonta
+
+Katso kaikki projektit: https://lohiai.wordpress.com/projektit/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=tervetuloa&amp;utm_content=tervetuloa-3-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Jos et valitse mitään, ei hätää: viikkokirje tulee silti kerran viikossa.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 29</span><span class="merkki m-varoitus">Huomio: 4</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkkitagit Custobariin</span><small>Lisää Custobarin automaatioon linkin klikkauksesta tagi: kiinnostus_automaatiot, kiinnostus_seo, kiinnostus_mainonta</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>35 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>94 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>21.8 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstipainotteinen viesti</span><small>Ei pääkuvaa: viesti toimii myös, kun kuvat on estetty</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Katso kaikki projektit” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>165 sanaa tekstiä, 0 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>Ei kuvia</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>17 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>8/8 linkissä utm_campaign=tervetuloa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>7 moduulia: Header, Text, Title, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="osio putki " id="putki-opintopolku" aria-labelledby="h-opintopolku">
+  <div class="sisa">
+    <p class="ylaots">Putki 02 · Liidien nurturointi</p>
+    <h2 id="h-opintopolku">Opintopolku: tekoäly markkinoinnin apuna</h2>
+    <p class="ingressi">Kun tilaaja on kertonut kiinnostuksensa, hän saa neljän osan opintopolun. Jokainen osa esittelee yhden LohiAI-matkan vaiheen ja vie syvemmälle. Viimeinen viesti kokoaa opitun ja kutsuu tutustumaan Juhaan ja ottamaan yhteyttä.</p>
+
+    <div class="putki-yla">
+      <div>
+        <h3 style="margin:0 0 14px;font-size:1.1rem">Putken kulku</h3>
+        <ol class="kulku">
+          <li class="laukaisija"><span class="pieni">Laukaisija</span><b>Tilaaja saa jonkin kiinnostus_-tagin (klikkaus tervetulosarjan viestissä 3).</b></li>
+          <li><span class="pieni">Viesti 1</span><a href="#v-opintopolku-1" data-avaa="opintopolku-1">Osa 1/4: Miten tekoäly pääsee työkaluihin</a><span class="ajoitus">Heti, kun kiinnostus on valittu</span></li>
+          <li><span class="pieni">Viesti 2</span><a href="#v-opintopolku-2" data-avaa="opintopolku-2">Osa 2/4: Kun automaatio hoitaa rutiinit</a><span class="ajoitus">3 päivää osan 1 jälkeen</span></li>
+          <li><span class="pieni">Viesti 3</span><a href="#v-opintopolku-3" data-avaa="opintopolku-3">Osa 3/4: Somemainokset sivuston sisällöstä</a><span class="ajoitus">3 päivää osan 2 jälkeen</span></li>
+          <li><span class="pieni">Viesti 4</span><a href="#v-opintopolku-4" data-avaa="opintopolku-4">Osa 4/4: Koko kampanja yhdestä osoitteesta</a><span class="ajoitus">4 päivää osan 3 jälkeen</span></li>
+          <li class="loppu"><span class="pieni">Poistuu putkesta, kun</span><span class="ajoitus">Tilaaja perui tilauksen.</span><span class="ajoitus">Tilaaja on jo käynyt opintopolun läpi.</span></li>
+        </ol>
+      </div>
+      <div class="tiedot">
+        <h3>Tavoite</h3><p>Syventää kiinnostusta ja ohjata lukija Minusta-sivulle ja yhteydenottoon.</p>
+        <h3>Kohderyhmä</h3><p>Tilaajat, joilla on tagi kiinnostus_automaatiot, kiinnostus_seo tai kiinnostus_mainonta.</p>
+        <h3>Mittarit</h3><ul><li>Klikkausprosentti osittain: missä kohdassa kiinnostus hiipuu</li><li>Minusta-sivun käynnit viestistä 4 (UTM)</li><li>Vastaukset ja yhteydenotot</li></ul>
+        <details><summary>Näin rakennat putken Custobariin</summary><ol style="margin:10px 0 0;padding-left:20px;color:var(--teksti);font-size:.95rem"><li style="margin:4px 0">Aloitusehto: asiakkaalle lisätään tagi, joka alkaa kiinnostus_.</li><li style="margin:4px 0">Viestit 1–4, odotukset 3, 3 ja 4 päivää.</li><li style="margin:4px 0">Viestin 4 jälkeen lisää tagi opintopolku_valmis, jotta sarja ei ala uudelleen.</li></ol></details>
+      </div>
+    </div>
+
+    <div class="valilehdet" role="tablist" aria-label="Opintopolku: tekoäly markkinoinnin apuna: viestit">
+      <button type="button" role="tab" id="tab-opintopolku-1" aria-controls="v-opintopolku-1" aria-selected="true" data-ryhma="opintopolku">Viesti 1<small>Heti, kun kiinnostus on valittu</small></button>
+      <button type="button" role="tab" id="tab-opintopolku-2" aria-controls="v-opintopolku-2" aria-selected="false" data-ryhma="opintopolku">Viesti 2<small>3 päivää osan 1 jälkeen</small></button>
+      <button type="button" role="tab" id="tab-opintopolku-3" aria-controls="v-opintopolku-3" aria-selected="false" data-ryhma="opintopolku">Viesti 3<small>3 päivää osan 2 jälkeen</small></button>
+      <button type="button" role="tab" id="tab-opintopolku-4" aria-controls="v-opintopolku-4" aria-selected="false" data-ryhma="opintopolku">Viesti 4<small>4 päivää osan 3 jälkeen</small></button>
+    </div>
+    <article class="viestikortti" id="v-opintopolku-1" role="tabpanel" aria-labelledby="tab-opintopolku-1" data-ryhma="opintopolku" data-kansio="viestit/opintopolku-1/">
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/opintopolku-1/viesti.png" data-tyopoyta="viestit/opintopolku-1/viesti.png" data-mobiili="viestit/opintopolku-1/viesti-mobiili.png" alt="Kuva viestistä ”Tekoäly, joka ei vain neuvo vaan tekee”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 1 · Heti, kun kiinnostus on valittu</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Tekoäly, joka ei vain neuvo vaan tekee</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Osa 1/4: Miten tekoäly pääsee työkaluihin</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Liitännäinen toimii kuin USB-liitäntä: kun palvelulla on se, tekoäly osaa käyttää sitä.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/opintopolku-1/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Opintopolku: tekoäly markkinoinnin apuna
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/opintopolku-1/viesti.html
+
+OPINTOPOLKU · OSA 1/4
+Tekoäly, joka ei vain neuvo vaan tekee
+
+Hei --first_name--! Tervetuloa neljän viestin opintopolulle. Ensimmäisenä aiheena on se, miten tekoäly pääsee käsiksi arjen työkaluihin.
+
+Taustalla on MCP (Model Context Protocol) (https://modelcontextprotocol.io/), avoin standardi, jonka avulla tekoäly voi käyttää muita palveluita. Kun palvelulla on MCP-liitäntä, tekoäly osaa käyttää sitä ilman erillistä räätälöintiä.
+
+Liitännäinen kytketään omilla tunnuksilla, ja minä päätän, mihin palveluihin Claude pääsee. Tärkeissä muutoksissa, kuten julkaisussa, Claude kysyy ensin lupaa.
+
+Esimerkkejä kytkennöistä
+1. Gmail: Claude lukee ja hakee viestejä.
+2. WordPress: koko LohiAI-sivusto rakennettiin keskustelemalla.
+3. Google Search Console: sivusto Googlen hakuun muutamassa minuutissa.
+4. Google Drive: mainoskuvat tallentuvat suoraan kansioon.
+
+Mitä hyötyä? Sivustoa, raportteja ja automaatioita voi rakentaa pelkästään kirjoittamalla, mitä haluaa.
+
+Katso liitännäiset kaavioina: https://lohiai.wordpress.com/liitannaiset/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-1-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Seuraavassa osassa kerron, miten rutiinit siirtyvät automaatiolle. Esimerkkinä on hintavertailu, joka käynnistyy joka aamu klo 6.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>41 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>87 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>21.7 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Katso liitännäiset kaavioina” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>195 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>liitannaiset.jpg 115 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>16 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>6/6 linkissä utm_campaign=opintopolku</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-opintopolku-2" role="tabpanel" aria-labelledby="tab-opintopolku-2" data-ryhma="opintopolku" data-kansio="viestit/opintopolku-2/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/opintopolku-2/viesti.png" data-tyopoyta="viestit/opintopolku-2/viesti.png" data-mobiili="viestit/opintopolku-2/viesti-mobiili.png" alt="Kuva viestistä ”Kone tekee, ihminen julkaisee”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 2 · 3 päivää osan 1 jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Kone tekee, ihminen julkaisee</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Osa 2/4: Kun automaatio hoitaa rutiinit</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Hintavertailu käynnistyy joka aamu klo 6 ja tekee hintaeroista lakitarkistetut mainokset.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/opintopolku-2/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Opintopolku: tekoäly markkinoinnin apuna
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/opintopolku-2/viesti.html
+
+OPINTOPOLKU · OSA 2/4
+Kone tekee, ihminen julkaisee
+
+Hei --first_name--! Toinen osa kertoo, miten toistuvat työt siirtyvät automaatiolle ja miksi julkaisupäätös jää silti ihmiselle.
+
+Ensimmäinen automaatio vertaa kelojen hintoja kolmessa verkkokaupassa. Se poimii suurimmat hintaerot ja tekee niistä mainokset, joiden mainosväite tarkistetaan joka ajossa.
+
+Näin ajo etenee
+1. Klo 6 ajastettu ajo käynnistyy.
+2. Hinnat haetaan omasta kaupasta ja kahdelta kilpailijalta.
+3. EAN-koodit yhdistävät 243 yhteistä tuotetta.
+4. Lakitarkistus vertaa alimpaan hintaan 30 päivän ajalta.
+5. Mainokset tallentuvat valmiina Driveen.
+
+Opittua: automaatio voi tehdä työn valmiiksi, mutta julkaisupäätös kannattaa jättää ihmiselle.
+
+Lue automaatioista: https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-2-cta#vaihe-9
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Hintavertailusta kasvoi myöhemmin oma projekti: Kilpailijavertailu: https://taimenmiesai.github.io/kilpailijavertailu/ vertaa kolmen kalastusvälinekaupan etusivuja, kampanjoita ja hintoja.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>39 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>89 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>21.5 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Lue automaatioista” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>169 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>mainoskoneisto.jpg 106 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>16 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>6/6 linkissä utm_campaign=opintopolku</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-opintopolku-3" role="tabpanel" aria-labelledby="tab-opintopolku-3" data-ryhma="opintopolku" data-kansio="viestit/opintopolku-3/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/opintopolku-3/viesti.png" data-tyopoyta="viestit/opintopolku-3/viesti.png" data-mobiili="viestit/opintopolku-3/viesti-mobiili.png" alt="Kuva viestistä ”Mainonta valmiiksi ennen ensimmäistä euroa”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 3 · 3 päivää osan 2 jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Mainonta valmiiksi ennen ensimmäistä euroa</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Osa 3/4: Somemainokset sivuston sisällöstä</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Simulaattori näyttää, miten yhdestä sivusta syntyy syötepostaus, kuvajulkaisu ja tarina.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/opintopolku-3/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Opintopolku: tekoäly markkinoinnin apuna
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/opintopolku-3/viesti.html
+
+OPINTOPOLKU · OSA 3/4
+Mainonta valmiiksi ennen ensimmäistä euroa
+
+Hei --first_name--! Kolmas osa näyttää, miten sivuston sisällöstä syntyy somemainoksia automaattisesti, ensin simulaationa.
+
+Metamainonta-simulaattori tekee jokaiselle mainossarjalle yhden ydinviestin ja hakusanan sekä kolme muotoa: syötepostauksen, kuvajulkaisun ja tarinan. Kuvat tallentuvat Driveen, ja mainokset ohjaavat liikenteen takaisin sivustolle.
+
+Meta-yhteys on pois päältä, joten mitään ei julkaista eikä makseta. Koko ketjun näkee ennen ensimmäistäkään julkaisua.
+
+Mitä hyötyä? Mainonnan voi testata ja hioa kokonaan ennen kuin euroakaan käytetään.
+
+Avaa simulaattori: https://taimenmiesai.github.io/metamainonta/
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Simulaattorin moottori on Zuckerberg-agentti. Nimi viittaa Mark Zuckerbergiin, joka perusti Facebookin ja johtaa nykyään Metaa.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>42 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>88 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>20.5 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Avaa simulaattori” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>140 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>hakukoneet.jpg 133 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>15 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>4/4 linkissä utm_campaign=opintopolku</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-opintopolku-4" role="tabpanel" aria-labelledby="tab-opintopolku-4" data-ryhma="opintopolku" data-kansio="viestit/opintopolku-4/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/opintopolku-4/viesti.png" data-tyopoyta="viestit/opintopolku-4/viesti.png" data-mobiili="viestit/opintopolku-4/viesti-mobiili.png" alt="Kuva viestistä ”Agentit tekevät, ihminen päättää”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 4 · 4 päivää osan 3 jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Agentit tekevät, ihminen päättää</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Osa 4/4: Koko kampanja yhdestä osoitteesta</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Kokoaja tekee sivuston osoitteesta kampanjarakenteen, Meta-mainokset ja uutiskirjeen.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/opintopolku-4/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Opintopolku: tekoäly markkinoinnin apuna
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/opintopolku-4/viesti.html
+
+OPINTOPOLKU · OSA 4/4
+Agentit tekevät, ihminen päättää
+
+Hei --first_name--! Viimeinen osa kokoaa palaset yhteen: Kokoajaan syötetään vain verkkosivuston osoite.
+
+Agentit John Dalton, Zuckerberg ja Stefu tekevät osoitteesta kampanjarakenteen, Meta-mainokset ja Custobar-uutiskirjeen sivuston omalla ilmeellä. Mitään ei julkaista, vaan kaikki jää tarkistettavaksi.
+
+Kampanjan pohjatyö, joka veisi tavallisesti päiviä, valmistuu nopeasti ja näyttää heti yrityksen omalta.
+
+Opintopolun neljä askelta
+1. Liitännäiset antavat tekoälylle pääsyn työkaluihin.
+2. Automaatiot hoitavat toistuvat rutiinit.
+3. Simulaattori testaa mainonnan ennen kuluja.
+4. Agentit kokoavat kampanjan, ja ihminen hyväksyy sen.
+
+Jutellaanko? Olen verkkokaupan, CRM:n ja markkinointiautomaation ammattilainen. Nykyinen työvelvoitteeni päättyy 28.2.2027, ja olen valmis uusiin haasteisiin.
+
+Tutustu minuun: https://lohiai.wordpress.com/minusta/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-4-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Kokoaja on omassa käytössäni, joten sille ei ole julkista linkkiä. Projektisivulla: https://lohiai.wordpress.com/projektit/kokoaja/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-4 näet, miten se toimii.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>42 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>85 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>21.6 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Tutustu minuun” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>192 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>kokoaja.jpg 117 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>16 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>7/7 linkissä utm_campaign=opintopolku</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="osio putki vaalea" id="putki-selauksen-hylkays" aria-labelledby="h-selauksen-hylkays">
+  <div class="sisa">
+    <p class="ylaots">Putki 03 · Selauksen hylkäys (hylätyn ostoskorin vastine)</p>
+    <h2 id="h-selauksen-hylkays">Jäikö kesken? Sivutarkastaja-muistutus</h2>
+    <p class="ingressi">LohiAI ei myy tuotteita, joten hylätyn ostoskorin paikalla on selauksen hylkäys: tunnistettu tilaaja kävi Sivutarkastajan projektisivulla, mutta ei avannut itse palvelua. Ensimmäinen viesti muistuttaa ja kertoo, mitä tarkastus näyttää. Toinen kertoo uudesta näkökulmasta, ja sen jälkeen putki päättyy. Verkkokaupassa sama rakenne toimii hylätyn ostoskorin viestinä: vaihda laukaisijaksi ostoskoriin lisätty tuote.</p>
+
+    <div class="putki-yla">
+      <div>
+        <h3 style="margin:0 0 14px;font-size:1.1rem">Putken kulku</h3>
+        <ol class="kulku">
+          <li class="laukaisija"><span class="pieni">Laukaisija</span><b>Tunnistettu tilaaja käy sivulla /projektit/sivutarkastaja/ eikä klikkaa Sivutarkastajan linkkiä 24 tunnin kuluessa.</b></li>
+          <li><span class="pieni">Viesti 1</span><a href="#v-selauksen-hylkays-1" data-avaa="selauksen-hylkays-1">Jäikö sivusi vielä tarkastamatta?</a><span class="ajoitus">24 tuntia käynnin jälkeen, jos palvelua ei avattu</span></li>
+          <li><span class="pieni">Viesti 2</span><a href="#v-selauksen-hylkays-2" data-avaa="selauksen-hylkays-2">Löytääkö tekoäly sinun sivusi?</a><span class="ajoitus">3 päivää viestin 1 jälkeen, jos palvelua ei vieläkään avattu</span></li>
+          <li class="loppu"><span class="pieni">Poistuu putkesta, kun</span><span class="ajoitus">Tilaaja klikkaa Sivutarkastajan linkkiä (siirtyy putkeen 04).</span><span class="ajoitus">Sama muistutus on lähetetty viimeisen 30 päivän aikana.</span><span class="ajoitus">Tilaaja perui tilauksen.</span></li>
+        </ol>
+      </div>
+      <div class="tiedot">
+        <h3>Tavoite</h3><p>Saada tilaaja tekemään ensimmäinen tarkastus.</p>
+        <h3>Kohderyhmä</h3><p>Tilaajat, joiden selaus tunnistetaan (Custobarin seurantaskripti ja kirjautunut tai sähköpostista tullut kävijä).</p>
+        <h3>Mittarit</h3><ul><li>Klikkaukset Sivutarkastajaan viesteistä</li><li>Osuus, joka siirtyy putkeen 04</li><li>Peruutukset (muistutus ei saa ärsyttää)</li></ul>
+        <details><summary>Näin rakennat putken Custobariin</summary><ol style="margin:10px 0 0;padding-left:20px;color:var(--teksti);font-size:.95rem"><li style="margin:4px 0">Ota käyttöön Custobarin seurantaskripti, jotta sivukäynnit tallentuvat asiakkaalle. WordPress.comissa skripti vaatii maksullisen paketin.</li><li style="margin:4px 0">Aloitusehto: sivunäyttö, jonka osoite sisältää /projektit/sivutarkastaja/.</li><li style="margin:4px 0">Odota 24 tuntia → ehto: ei klikkausta sivutarkastaja.onrender.com-linkkiin → viesti 1.</li><li style="margin:4px 0">Odota 3 päivää → sama ehto → viesti 2 → loppu.</li></ol></details>
+<p class="huomio"><strong>Huomio:</strong> Kerro tietosuojaselosteessa, että sivukäyntejä käytetään viestien kohdentamiseen.</p>      </div>
+    </div>
+
+    <div class="valilehdet" role="tablist" aria-label="Jäikö kesken? Sivutarkastaja-muistutus: viestit">
+      <button type="button" role="tab" id="tab-selauksen-hylkays-1" aria-controls="v-selauksen-hylkays-1" aria-selected="true" data-ryhma="selauksen-hylkays">Viesti 1<small>24 tuntia käynnin jälkeen, jos palvelua ei avattu</small></button>
+      <button type="button" role="tab" id="tab-selauksen-hylkays-2" aria-controls="v-selauksen-hylkays-2" aria-selected="false" data-ryhma="selauksen-hylkays">Viesti 2<small>3 päivää viestin 1 jälkeen, jos palvelua ei vieläkään avattu</small></button>
+    </div>
+    <article class="viestikortti" id="v-selauksen-hylkays-1" role="tabpanel" aria-labelledby="tab-selauksen-hylkays-1" data-ryhma="selauksen-hylkays" data-kansio="viestit/selauksen-hylkays-1/">
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/selauksen-hylkays-1/viesti.png" data-tyopoyta="viestit/selauksen-hylkays-1/viesti.png" data-mobiili="viestit/selauksen-hylkays-1/viesti-mobiili.png" alt="Kuva viestistä ”Yksi osoite, neljä tarkastusta”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 1 · 24 tuntia käynnin jälkeen, jos palvelua ei avattu</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Yksi osoite, neljä tarkastusta</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Jäikö sivusi vielä tarkastamatta?</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Sivutarkastaja kertoo yhdellä osoitteella, onko sivu kaikkien luettavissa ja löydettävissä.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/selauksen-hylkays-1/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Jäikö kesken? Sivutarkastaja-muistutus
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/selauksen-hylkays-1/viesti.html
+
+SIVUTARKASTAJA
+Yksi osoite, neljä tarkastusta
+
+Hei --first_name--! Kävit hiljattain tutustumassa Sivutarkastajaan. Tarkastukseen tarvitaan vain sivun osoite.
+
+Sivutarkastaja tarkastaa minkä tahansa julkisen verkkosivun. Raportin voi jakaa linkillä tai tallentaa PDF:ksi, ja jokainen tarkastus tallentuu arkistoon.
+
+Mitä tarkastus kertoo
+1. Kontrastit WCAG 2.2 -vaatimuksia vasten.
+2. Värisokeus: miltä sivu näyttää värisokean silmin.
+3. Selkolukuisuus: kuinka helppoa tekstiä on lukea.
+4. SEO ja GEO: löytyykö sivu hauista ja tekoälyjen vastauksista.
+
+Mitä hyötyä? Korjattavat asiat näkyvät listana, ja arkistosta voi todeta, että korjaukset tehosivat.
+
+Tarkasta sivusi: https://sivutarkastaja.onrender.com/
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Sivutarkastajaa pyörittää John Dalton -agentti. Nimi tulee luonnontieteilijältä, joka kuvasi värisokeuden ensimmäisenä tieteellisesti.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>33 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>91 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>21.1 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Tarkasta sivusi” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>143 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>sivutarkastaja.jpg 166 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>15 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>4/4 linkissä utm_campaign=selauksen-hylkays</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-selauksen-hylkays-2" role="tabpanel" aria-labelledby="tab-selauksen-hylkays-2" data-ryhma="selauksen-hylkays" data-kansio="viestit/selauksen-hylkays-2/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/selauksen-hylkays-2/viesti.png" data-tyopoyta="viestit/selauksen-hylkays-2/viesti.png" data-mobiili="viestit/selauksen-hylkays-2/viesti-mobiili.png" alt="Kuva viestistä ”Hakukoneet ja tekoälyt samalla tarkastuksella”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 2 · 3 päivää viestin 1 jälkeen, jos palvelua ei vieläkään avattu</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Hakukoneet ja tekoälyt samalla tarkastuksella</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Löytääkö tekoäly sinun sivusi?</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Hyvä sivu on helppo lukea ja helppo löytää. Sivutarkastaja kertoo nyt molemmat kerralla.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/selauksen-hylkays-2/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Jäikö kesken? Sivutarkastaja-muistutus
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/selauksen-hylkays-2/viesti.html
+
+SIVUTARKASTAJA · SEO JA GEO
+Hakukoneet ja tekoälyt samalla tarkastuksella
+
+Hei --first_name--! Tietoa etsitään sekä hakukoneilta että tekoälyiltä. Sivutarkastaja kertoo, löytyykö sivusi molemmista.
+
+Sivun omistaja näkee yhdellä kertaa, onko sivu kaikkien luettavissa ja löytävätkö ihmiset sen, kysyivätpä he hakukoneelta tai tekoälyltä.
+
+Korjattavat asiat näkyvät listana. Kun tarkastat sivun uudelleen korjausten jälkeen, arkisto näyttää, paraneeko tulos.
+
+Tarkasta sivusi: https://sivutarkastaja.onrender.com/
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Tämä on viimeinen muistutus Sivutarkastajasta. Viikkokirje tulee jatkossa normaalisti.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 29</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>30 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>88 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>18.7 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstipainotteinen viesti</span><small>Ei pääkuvaa: viesti toimii myös, kun kuvat on estetty</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Tarkasta sivusi” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>111 sanaa tekstiä, 0 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>Ei kuvia</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>14 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>4/4 linkissä utm_campaign=selauksen-hylkays</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>7 moduulia: Header, Text, Title, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="osio putki " id="putki-kayton-jalkeen" aria-labelledby="h-kayton-jalkeen">
+  <div class="sisa">
+    <p class="ylaots">Putki 04 · Käytön jälkeinen seuranta ja palautepyyntö</p>
+    <h2 id="h-kayton-jalkeen">Kokeilun jälkeen: vinkit ja palaute</h2>
+    <p class="ingressi">Ostoksen jälkeisen seurannan vastine. Kun tilaaja on avannut Sivutarkastajan, hän saa kahden päivän päästä kolme vinkkiä raportin tulkintaan. Viikon kuluttua kysytään yksi kysymys: mikä toimi ja mitä jäit kaipaamaan. Vastaukset ohjaavat palvelun kehitystä.</p>
+
+    <div class="putki-yla">
+      <div>
+        <h3 style="margin:0 0 14px;font-size:1.1rem">Putken kulku</h3>
+        <ol class="kulku">
+          <li class="laukaisija"><span class="pieni">Laukaisija</span><b>Tilaaja klikkaa Sivutarkastajan linkkiä missä tahansa LohiAI-viestissä.</b></li>
+          <li><span class="pieni">Viesti 1</span><a href="#v-kayton-jalkeen-1" data-avaa="kayton-jalkeen-1">Näin luet Sivutarkastajan raporttia</a><span class="ajoitus">2 päivää ensimmäisen klikkauksen jälkeen</span></li>
+          <li><span class="pieni">Viesti 2</span><a href="#v-kayton-jalkeen-2" data-avaa="kayton-jalkeen-2">Yksi kysymys Sivutarkastajasta</a><span class="ajoitus">5 päivää viestin 1 jälkeen</span></li>
+          <li class="loppu"><span class="pieni">Poistuu putkesta, kun</span><span class="ajoitus">Putki on jo käyty läpi (ei toistu).</span><span class="ajoitus">Tilaaja perui tilauksen.</span></li>
+        </ol>
+      </div>
+      <div class="tiedot">
+        <h3>Tavoite</h3><p>Auttaa hyödyntämään tarkastusta ja kerätä palautetta palvelun kehittämiseen.</p>
+        <h3>Kohderyhmä</h3><p>Tilaajat, jotka ovat klikanneet Sivutarkastajaan.</p>
+        <h3>Mittarit</h3><ul><li>Sivutarkastajan uudelleenkäynnit viestistä 1</li><li>Palautevastausten määrä viestistä 2</li><li>Palautteen pohjalta tehdyt parannukset</li></ul>
+        <details><summary>Näin rakennat putken Custobariin</summary><ol style="margin:10px 0 0;padding-left:20px;color:var(--teksti);font-size:.95rem"><li style="margin:4px 0">Aloitusehto: linkin klikkaus, jonka osoite sisältää sivutarkastaja.onrender.com.</li><li style="margin:4px 0">Odota 2 päivää → viesti 1 → odota 5 päivää → viesti 2.</li><li style="margin:4px 0">Lisää lopuksi tagi sivutarkastaja_palaute_pyydetty.</li></ol></details>
+      </div>
+    </div>
+
+    <div class="valilehdet" role="tablist" aria-label="Kokeilun jälkeen: vinkit ja palaute: viestit">
+      <button type="button" role="tab" id="tab-kayton-jalkeen-1" aria-controls="v-kayton-jalkeen-1" aria-selected="true" data-ryhma="kayton-jalkeen">Viesti 1<small>2 päivää ensimmäisen klikkauksen jälkeen</small></button>
+      <button type="button" role="tab" id="tab-kayton-jalkeen-2" aria-controls="v-kayton-jalkeen-2" aria-selected="false" data-ryhma="kayton-jalkeen">Viesti 2<small>5 päivää viestin 1 jälkeen</small></button>
+    </div>
+    <article class="viestikortti" id="v-kayton-jalkeen-1" role="tabpanel" aria-labelledby="tab-kayton-jalkeen-1" data-ryhma="kayton-jalkeen" data-kansio="viestit/kayton-jalkeen-1/">
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/kayton-jalkeen-1/viesti.png" data-tyopoyta="viestit/kayton-jalkeen-1/viesti.png" data-mobiili="viestit/kayton-jalkeen-1/viesti-mobiili.png" alt="Kuva viestistä ”Raportista korjauslistaksi”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 1 · 2 päivää ensimmäisen klikkauksen jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Raportista korjauslistaksi</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Näin luet Sivutarkastajan raporttia</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Kolme vinkkiä tulosten tulkintaan ja korjausten seurantaan, jotta raportista on eniten hyötyä.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/kayton-jalkeen-1/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Kokeilun jälkeen: vinkit ja palaute
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/kayton-jalkeen-1/viesti.html
+
+KIITOS, ETTÄ KOKEILIT
+Raportista korjauslistaksi
+
+Hei --first_name--! Kiitos, että kokeilit Sivutarkastajaa. Tässä kolme vinkkiä, joilla raportista on eniten hyötyä.
+
+Kolme vinkkiä
+1. Aloita kontrasteista: tekstin ja taustan kontrastin pitää olla vähintään 4,5:1, isolla tekstillä 3:1.
+2. Katso värisokean näkymä: tieto ei saa olla pelkän värin varassa, joten alleviivaa esimerkiksi linkit.
+3. Tarkasta uudelleen korjausten jälkeen: arkisto näyttää, paraneeko tulos.
+
+Muista myös löydettävyys: SEO- ja GEO-osio kertoo, löytyykö sivu hakukoneista ja tekoälyjen vastauksista.
+
+Avaa Sivutarkastaja: https://sivutarkastaja.onrender.com/
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Raportin voi jakaa linkillä tai tallentaa PDF:ksi. Se on kätevä tapa näyttää korjauslista myös sivuston tekijälle.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 29</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>35 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>94 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>19.7 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstipainotteinen viesti</span><small>Ei pääkuvaa: viesti toimii myös, kun kuvat on estetty</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Avaa Sivutarkastaja” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>142 sanaa tekstiä, 0 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>Ei kuvia</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>14 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>4/4 linkissä utm_campaign=kayton-jalkeen</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>7 moduulia: Header, Text, Title, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-kayton-jalkeen-2" role="tabpanel" aria-labelledby="tab-kayton-jalkeen-2" data-ryhma="kayton-jalkeen" data-kansio="viestit/kayton-jalkeen-2/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/kayton-jalkeen-2/viesti.png" data-tyopoyta="viestit/kayton-jalkeen-2/viesti.png" data-mobiili="viestit/kayton-jalkeen-2/viesti-mobiili.png" alt="Kuva viestistä ”Mitä jäit kaipaamaan?”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 2 · 5 päivää viestin 1 jälkeen</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Mitä jäit kaipaamaan?</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Yksi kysymys Sivutarkastajasta</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Mikä tarkastuksessa toimi ja mitä jäit kaipaamaan? Vastaa suoraan tähän viestiin.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/kayton-jalkeen-2/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Kokeilun jälkeen: vinkit ja palaute
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/kayton-jalkeen-2/viesti.html
+
+PALAUTE
+Mitä jäit kaipaamaan?
+
+Hei --first_name--! Rakennan Sivutarkastajaa koko ajan eteenpäin, ja sinun palautteesi ohjaa, mitä teen seuraavaksi.
+
+Vastaa tähän viestiin yhdellä virkkeellä: mikä tarkastuksessa oli hyödyllisintä, tai mitä jäit kaipaamaan? Luen jokaisen vastauksen.
+
+Lähetä palautetta: mailto:taimenmies@gmail.com?subject=Palaute%20Sivutarkastajasta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Jos Sivutarkastajasta oli hyötyä, vinkkaa siitä kollegallesi. Palvelu löytyy osoitteesta sivutarkastaja.onrender.com: https://sivutarkastaja.onrender.com/.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 29</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>30 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>81 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>18.6 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstipainotteinen viesti</span><small>Ei pääkuvaa: viesti toimii myös, kun kuvat on estetty</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Lähetä palautetta” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>103 sanaa tekstiä, 0 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>Ei kuvia</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>15 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>4/4 linkissä utm_campaign=kayton-jalkeen</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>7 moduulia: Header, Text, Title, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="osio putki vaalea" id="putki-uudelleenaktivointi" aria-labelledby="h-uudelleenaktivointi">
+  <div class="sisa">
+    <p class="ylaots">Putki 05 · Uudelleenaktivointi passiivisille tilaajille</p>
+    <h2 id="h-uudelleenaktivointi">Uudelleenaktivointi ja listan siivous</h2>
+    <p class="ingressi">Passiivinen lista heikentää toimitettavuutta. Ensimmäinen viesti kertoo, mitä on tapahtunut. Toinen antaa valita harvemman tahdin. Kolmas kysyy suoraan, jatketaanko, ja jos tilaaja ei reagoi, hänet poistetaan listalta 14 päivän kuluttua.</p>
+
+    <div class="putki-yla">
+      <div>
+        <h3 style="margin:0 0 14px;font-size:1.1rem">Putken kulku</h3>
+        <ol class="kulku">
+          <li class="laukaisija"><span class="pieni">Laukaisija</span><b>Tilaaja ei ole avannut eikä klikannut yhtään viestiä 90 päivään.</b></li>
+          <li><span class="pieni">Viesti 1</span><a href="#v-uudelleenaktivointi-1" data-avaa="uudelleenaktivointi-1">Sillä välin aikajanalle on tullut paljon uutta</a><span class="ajoitus">Kun 90 päivää on kulunut ilman avauksia</span></li>
+          <li><span class="pieni">Viesti 2</span><a href="#v-uudelleenaktivointi-2" data-avaa="uudelleenaktivointi-2">Tuleeko LohiAI-kirje liian usein?</a><span class="ajoitus">5 päivää viestin 1 jälkeen, jos ei avausta</span></li>
+          <li><span class="pieni">Viesti 3</span><a href="#v-uudelleenaktivointi-3" data-avaa="uudelleenaktivointi-3">Poistanko sinut LohiAI-kirjeen listalta?</a><span class="ajoitus">7 päivää viestin 2 jälkeen, jos ei vieläkään avausta</span></li>
+          <li class="loppu"><span class="pieni">Poistuu putkesta, kun</span><span class="ajoitus">Tilaaja avaa tai klikkaa minkä tahansa viestin (palaa normaaliksi tilaajaksi).</span><span class="ajoitus">Tilaaja valitsee harvemman tahdin (tagi tahti_kuukausi).</span><span class="ajoitus">Tilaaja perui tilauksen.</span></li>
+        </ol>
+      </div>
+      <div class="tiedot">
+        <h3>Tavoite</h3><p>Herättää kiinnostus uudelleen tai siivota passiiviset osoitteet listalta.</p>
+        <h3>Kohderyhmä</h3><p>Tilaajat, jotka ovat olleet listalla yli 90 päivää ilman avauksia tai klikkauksia.</p>
+        <h3>Mittarit</h3><ul><li>Uudelleenaktivoitujen osuus</li><li>Listalta poistettujen määrä</li><li>Koko listan avausprosentti ennen ja jälkeen siivouksen</li></ul>
+        <details><summary>Näin rakennat putken Custobariin</summary><ol style="margin:10px 0 0;padding-left:20px;color:var(--teksti);font-size:.95rem"><li style="margin:4px 0">Segmentti: viimeisin avaus tai klikkaus yli 90 päivää sitten ja sähköpostilupa voimassa.</li><li style="margin:4px 0">Viesti 1 → odota 5 päivää → ehto: ei avausta → viesti 2 → odota 7 päivää → ehto: ei avausta → viesti 3.</li><li style="margin:4px 0">Viestin 2 linkit: tahti_viikko ja tahti_kuukausi -tagit.</li><li style="margin:4px 0">Viestin 3 jälkeen odota 14 päivää → ei klikkausta → poista sähköpostilupa (sunset).</li></ol></details>
+<p class="huomio"><strong>Huomio:</strong> Viestin 1 poiminnat kannattaa päivittää aikajanan uusimmista vaiheista ennen kuin putki otetaan käyttöön.</p>      </div>
+    </div>
+
+    <div class="valilehdet" role="tablist" aria-label="Uudelleenaktivointi ja listan siivous: viestit">
+      <button type="button" role="tab" id="tab-uudelleenaktivointi-1" aria-controls="v-uudelleenaktivointi-1" aria-selected="true" data-ryhma="uudelleenaktivointi">Viesti 1<small>Kun 90 päivää on kulunut ilman avauksia</small></button>
+      <button type="button" role="tab" id="tab-uudelleenaktivointi-2" aria-controls="v-uudelleenaktivointi-2" aria-selected="false" data-ryhma="uudelleenaktivointi">Viesti 2<small>5 päivää viestin 1 jälkeen, jos ei avausta</small></button>
+      <button type="button" role="tab" id="tab-uudelleenaktivointi-3" aria-controls="v-uudelleenaktivointi-3" aria-selected="false" data-ryhma="uudelleenaktivointi">Viesti 3<small>7 päivää viestin 2 jälkeen, jos ei vieläkään avausta</small></button>
+    </div>
+    <article class="viestikortti" id="v-uudelleenaktivointi-1" role="tabpanel" aria-labelledby="tab-uudelleenaktivointi-1" data-ryhma="uudelleenaktivointi" data-kansio="viestit/uudelleenaktivointi-1/">
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/uudelleenaktivointi-1/viesti.png" data-tyopoyta="viestit/uudelleenaktivointi-1/viesti.png" data-mobiili="viestit/uudelleenaktivointi-1/viesti-mobiili.png" alt="Kuva viestistä ”Tässä tärkeimmät uudet vaiheet”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 1 · Kun 90 päivää on kulunut ilman avauksia</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Tässä tärkeimmät uudet vaiheet</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Sillä välin aikajanalle on tullut paljon uutta</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Tiivistelmä tärkeimmistä: oma verkkopalvelu, somemainonnan simulaattori ja viisi agenttia.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/uudelleenaktivointi-1/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Uudelleenaktivointi ja listan siivous
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/uudelleenaktivointi-1/viesti.html
+
+KUULUMISIA
+Tässä tärkeimmät uudet vaiheet
+
+Hei --first_name--! Emme ole kuulleet toisistamme hetkeen, joten kokosin tähän tärkeimmät uudet vaiheet yhdeksi viestiksi.
+
+Poimintoja aikajanalta
+1. Sivutarkastaja: ensimmäinen oma verkkopalvelu tarkastaa saavutettavuuden, SEO:n ja GEO:n.
+2. Metamainonta-simulaattori: somemainokset syntyvät sivuston sisällöstä automaattisesti.
+3. Viisi agenttia: jokaisella projektilla on oma tekoälyasiantuntijansa.
+4. Kokoaja: yhdestä osoitteesta valmiiksi kampanjaksi.
+
+Lyhyesti: matka alkoi 14.11.2026, ja aikajanalla on jo 20 vaihetta ensimmäisistä kokeiluista omiin verkkopalveluihin.
+
+Katso koko aikajana: https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=uudelleenaktivointi&amp;utm_content=uudelleenaktivointi-1-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Aikajana päivittyy edelleen: joka ilta tekoäly ehdottaa uutta vaihetta, ja minä hyväksyn sen ennen julkaisua.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 3</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>46 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>90 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>21.2 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Katso koko aikajana” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>145 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>hakukoneet.jpg 133 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>15 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>6/6 linkissä utm_campaign=uudelleenaktivointi</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-uudelleenaktivointi-2" role="tabpanel" aria-labelledby="tab-uudelleenaktivointi-2" data-ryhma="uudelleenaktivointi" data-kansio="viestit/uudelleenaktivointi-2/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/uudelleenaktivointi-2/viesti.png" data-tyopoyta="viestit/uudelleenaktivointi-2/viesti.png" data-mobiili="viestit/uudelleenaktivointi-2/viesti-mobiili.png" alt="Kuva viestistä ”Valitse sopiva tahti”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 2 · 5 päivää viestin 1 jälkeen, jos ei avausta</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Valitse sopiva tahti</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Tuleeko LohiAI-kirje liian usein?</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Voit valita, tuleeko kirje joka viikko vai vain silloin, kun on jotain isoa kerrottavaa.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/uudelleenaktivointi-2/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Uudelleenaktivointi ja listan siivous
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/uudelleenaktivointi-2/viesti.html
+
+SINÄ PÄÄTÄT
+Valitse sopiva tahti
+
+Hei --first_name--! Ehkä viikkokirje tulee liian usein. Valitse alta, miten haluat jatkaa. Klikkaus riittää.
+
+Nappi pitää kaiken ennallaan. Alla olevilla linkeillä voit harventaa kirjeitä tai lopettaa tilauksen kokonaan.
+
+Jatkan viikkokirjeen tilaajana: https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=uudelleenaktivointi&amp;utm_content=uudelleenaktivointi-2-cta
+
+Muut vaihtoehdot
+• Vain isot uutiset, noin kerran kuussa: https://lohiai.wordpress.com/projektit/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=uudelleenaktivointi&amp;utm_content=uudelleenaktivointi-2-valinta-tahti_kuukausi
+• En halua enää viestejä: --unsubscribe_link--
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Olipa valintasi mikä tahansa, kiitos, että olet ollut mukana.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 29</span><span class="merkki m-varoitus">Huomio: 4</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkkitagit Custobariin</span><small>Lisää Custobarin automaatioon linkin klikkauksesta tagi: tahti_viikko, tahti_kuukausi</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>33 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>88 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>20.6 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstipainotteinen viesti</span><small>Ei pääkuvaa: viesti toimii myös, kun kuvat on estetty</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Jatkan viikkokirjeen tilaajana” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>129 sanaa tekstiä, 0 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>Ei kuvia</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>16 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>6/6 linkissä utm_campaign=uudelleenaktivointi</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>7 moduulia: Header, Text, Title, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+    <article class="viestikortti" id="v-uudelleenaktivointi-3" role="tabpanel" aria-labelledby="tab-uudelleenaktivointi-3" data-ryhma="uudelleenaktivointi" data-kansio="viestit/uudelleenaktivointi-3/" hidden>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="viestit/uudelleenaktivointi-3/viesti.png" data-tyopoyta="viestit/uudelleenaktivointi-3/viesti.png" data-mobiili="viestit/uudelleenaktivointi-3/viesti-mobiili.png" alt="Kuva viestistä ”Jatketaanko vielä yhdessä?”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti 3 · 7 päivää viestin 2 jälkeen, jos ei vieläkään avausta</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">Jatketaanko vielä yhdessä?</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">Poistanko sinut LohiAI-kirjeen listalta?</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">Jos et avaa yhtään tämän viestin linkeistä, lopetan kirjeiden lähettämisen 14 päivän kuluttua.</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>Juha / LohiAI &lt;taimenmies@gmail.com&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="viestit/uudelleenaktivointi-3/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">LohiAI – Uudelleenaktivointi ja listan siivous
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/uudelleenaktivointi-3/viesti.html
+
+VIIMEINEN VIESTI
+Jatketaanko vielä yhdessä?
+
+Hei --first_name--! En halua täyttää postilaatikkoasi turhaan. Jos kirjeet eivät enää kiinnosta, sinun ei tarvitse tehdä mitään: poistan sinut listalta 14 päivän kuluttua.
+
+Jos haluat jatkaa, klikkaa alla olevaa nappia. Silloin kaikki jatkuu kuten ennenkin.
+
+Haluan jatkaa tilaajana: https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=uudelleenaktivointi&amp;utm_content=uudelleenaktivointi-3-cta
+
+----------------------------------------
+Kiitos tähänastisesta,
+Juha
+
+P.S. Voit palata milloin tahansa: aikajana on avoinna kaikille osoitteessa lohiai.wordpress.com: https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=uudelleenaktivointi&amp;utm_content=uudelleenaktivointi-3.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: 30</span><span class="merkki m-varoitus">Huomio: 4</span><span class="merkki m-virhe">Virhe: 0</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkkitagit Custobariin</span><small>Lisää Custobarin automaatioon linkin klikkauksesta tagi: tahti_viikko</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Etunimen varmistus</span><small>Tervehdys käyttää tagia --first_name-- – tarkista testilähetyksellä, miltä viesti näyttää, jos etunimi puuttuu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Tilausasetukset (preference center)</span><small>Ei käytössä – lisää asetukset.json-tiedostoon, jos Custobarissa on tähän tagi tai sivu</small></li>
+            <li><span class="ikoni i-varoitus">Huomio</span><span>Linkki tietosuojaselosteeseen</span><small>Paikkamerkki CUSTOBAR_TIETOSUOJASELOSTE – vaihda asetukset.json-tiedostoon oikea osoite</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Aiherivin pituus</span><small>40 merkkiä (tavoite 30–50, paras n. 42)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatselutekstin pituus</span><small>94 merkkiä (tavoite 80–100)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Esikatseluteksti täydentää aiheriviä</span><small>Ei toista aiheriviä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Ei huutoa</span><small>Ei CAPS-sanoja eikä huutomerkkejä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>HTML:n koko (Gmailin 102 kt raja)</span><small>20.1 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Pääviesti tekstinä ennen kuvaa</span><small>Otsikko ja ingressi ovat HTML-tekstiä ennen kuvaa (näkyy, vaikka kuvat olisi estetty)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Yksi pää-CTA</span><small>1 bulletproof-nappi(a), muut linkit tekstilinkkeinä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>CTA kertoo hyödyn</span><small>”Haluan jatkaa tilaajana” (verbi + hyöty, ei ”Klikkaa tästä”)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuva/teksti-tasapaino</span><small>124 sanaa tekstiä, 1 kuva(a)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvien alt-tekstit</span><small>1/1 kuvalla kuvaava alt-teksti</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kuvan koko (alle 200 kt)</span><small>juha.jpg 82 kt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Linkit ovat https- tai mailto-muotoisia</span><small>16 linkkiä</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>UTM-seuranta omissa linkeissä</span><small>7/7 linkissä utm_campaign=uudelleenaktivointi</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Avaa selaimessa -linkki</span><small>Ylhäällä, Custobarin tagi --weblink--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Custobar-kirjemoduulit (Drive)</span><small>8 moduulia: Header, Text, Title, Hero image, Title + text + button, Footer</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Leipäteksti</span><small>15.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Nappi (valkoinen teksti)</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Linkit ja yläotsikot</span><small>4.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Valinnat ja hyötylaatikko lämpimällä pohjalla</span><small>4.6:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: AI-ribboni</span><small>5.9:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Footerin pienet tekstit</span><small>9.7:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kontrasti: Avaa selaimessa</span><small>5.8:1 (vaatimus 4.5:1)</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Värisokeus</span><small>Leipätekstin linkit alleviivattu, tieto ei pelkän värin varassa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Maksuton peruutuslinkki</span><small>--unsubscribe_link--</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lähettäjän nimi ja yhteystiedot</span><small>Juha Salonen · LohiAI, taimenmies@gmail.com</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kerrotaan, miksi viesti tulee</span><small>Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Roskapostisanat</span><small>Ei löytynyt</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Kirjoitusasu (Kielitoimiston ohjeet)</span><small>Lainausmerkit, viivat ja kellonajat kunnossa</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Lyhyet kappaleet</span><small>Enintään 2–3 virkettä per kappale</small></li>
+            <li><span class="ikoni i-ok">OK</span><span>Tekstiversio</span><small>viesti.txt luotu</small></li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="osio putki " id="putki-viikkokirje" aria-labelledby="h-viikkokirje">
+  <div class="sisa">
+    <p class="ylaots">Putki 06 · Toistuva uutiskirje</p>
+    <h2 id="h-viikkokirje">Viikkokirje</h2>
+    <p class="ingressi">Viikkokirje on putkista ainoa, joka ei reagoi tilaajan tekemisiin vaan lähtee ajastettuna kaikille. Kirje kootaan joka viikko sivuston sisällöstä, ja pääkuvaksi tulee viikon mainoskuva Metamainonta-kansiosta. Valmiit kirjeet, HTML-koodi ja tarkastukset ovat viikkokirjesivulla.</p>
+
+    <div class="putki-yla">
+      <div>
+        <h3 style="margin:0 0 14px;font-size:1.1rem">Putken kulku</h3>
+        <ol class="kulku">
+          <li class="laukaisija"><span class="pieni">Laukaisija</span><b>Ajastus: maanantaisin. Ajastettu tehtävä tekee kirjeen valmiiksi, ja Juha tarkistaa ja lähettää sen.</b></li>
+          <li><span class="pieni">Vaihe 1</span><b>Sisältö</b><span class="ajoitus">Viikon uutiset haetaan LohiAI-sivustolta</span></li>
+          <li><span class="pieni">Vaihe 2</span><b>Kirje</b><span class="ajoitus">Pääkuva ja teksti esikatseluun tietokoneelle ja puhelimelle</span></li>
+          <li><span class="pieni">Vaihe 3</span><b>Lähetystiedot</b><span class="ajoitus">Otsikko, esikatseluteksti ja tekstiversio valmiina</span></li>
+          <li><span class="pieni">Vaihe 4</span><b>Tarkastukset</b><span class="ajoitus">Tarkistus ennen lähetystä, kirje tallentuu arkistoon</span></li>
+          <li class="loppu"><span class="pieni">Poistuu putkesta, kun</span><span class="ajoitus">Tilaaja perui tilauksen.</span><span class="ajoitus">Tilaaja valitsi harvemman tahdin (tahti_kuukausi): saa vain isot uutiset.</span></li>
+        </ol>
+<p style="margin:8px 0 0"><a class="nappi paa" href="https://taimenmiesai.github.io/sahkoposti/">Avaa viikkokirjeet ↗</a></p>      </div>
+      <div class="tiedot">
+        <h3>Tavoite</h3><p>Pitää tilaajat ajan tasalla ja tuoda kävijöitä aikajanalle.</p>
+        <h3>Kohderyhmä</h3><p>Kaikki tilaajat, paitsi tervetulosarjaa juuri saavat ja tagin tahti_kuukausi valinneet.</p>
+        <h3>Mittarit</h3><ul><li>Avaus- ja klikkausprosentti viikoittain</li><li>Klikkaukset aikajanalle (UTM)</li><li>Peruutukset per kirje</li></ul>
+        <details><summary>Näin rakennat putken Custobariin</summary><ol style="margin:10px 0 0;padding-left:20px;color:var(--teksti);font-size:.95rem"><li style="margin:4px 0">Kampanja → HTML-koodi viikkokirjesivulta Kopioi HTML-koodi -napilla.</li><li style="margin:4px 0">Kohderyhmästä pois: tervetulosarjassa olevat ja tagi tahti_kuukausi.</li></ol></details>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="osio" aria-labelledby="h-ukk">
+  <div class="sisa ukk">
+    <p class="ylaots">Usein kysyttyä</p>
+    <h2 id="h-ukk">Kysymyksiä automaatioista</h2>
+    <h3>Lähtevätkö viestit jo tilaajille?</h3>
+    <p>Eivät. Sivu tuottaa valmiit viestit ja ohjeet, mutta putket rakennetaan Custobariin käsin ja testataan ennen käyttöönottoa. Ihminen päättää aina viimeisen sanan.</p>
+    <h3>Miksi listalla ei ole hylättyä ostoskoria?</h3>
+    <p>LohiAI ei myy tuotteita, joten sen paikalla on selauksen hylkäys: muistutus, kun tilaaja tutustui Sivutarkastajaan mutta ei kokeillut sitä. Verkkokaupassa samaan rakenteeseen vaihdetaan laukaisijaksi ostoskoriin lisätty tuote.</p>
+    <h3>Mistä viestien ulkoasu tulee?</h3>
+    <p>Pohja on sama kuin viikkokirjeessä: Custobarin kirjemoduulit ja LohiAI-sivuston värit. Design-koosteen mukaan viestissä on yksi pää-CTA bulletproof-nappina, leipäteksti 16/24 px, alleviivatut linkit ja kontrasti vähintään 4,5:1.</p>
+    <h3>Voiko putket tehdä toiselle sivustolle?</h3>
+    <p>Voi. Kun asetuksiin vaihdetaan sivuston osoite, yhteystiedot ja värit, Stefu kirjoittaa putkien sisällön uuden sivuston aineistosta. Ohje on <a href="https://github.com/taimenmiesai/sahkopostiautomaatio/blob/HEAD/UUSI_PUTKI.md">GitHubissa</a>.</p>
+  </div>
+</section>
+
+<section class="osio tumma" aria-labelledby="h-lisaa">
+  <div class="sisa kaista">
+    <div>
+      <p class="ylaots">Lisää projekteja</p>
+      <h2 id="h-lisaa" style="color:#fff">Mitä muuta olemme rakentaneet?</h2>
+      <p style="margin:0">Viikkokirjeet, Sivutarkastaja, Kokoaja ja muut tekoälyprojektit löytyvät Projektit-sivulta.</p>
+    </div>
+    <div><a class="pilleri" href="https://lohiai.wordpress.com/projektit/">Kaikki projektit →</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="sisa">
+    <div><p class="ots">LohiAI · Juha Salonen</p><p>Tehdään asiakkuuksista kasvua – yhdessä. <a href="mailto:taimenmies@gmail.com">taimenmies@gmail.com</a></p></div>
+    <p><a href="https://lohiai.wordpress.com/">Aikajana</a> · <a href="https://github.com/taimenmiesai/sahkopostiautomaatio">GitHub</a></p>
+  </div>
+</footer>
+
+<textarea class="piilo" id="leike" aria-hidden="true" tabindex="-1"></textarea>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  async function kopioi(teksti, tilaRivi, mika){
+    try { await navigator.clipboard.writeText(teksti); }
+    catch(e){ const t=document.getElementById('leike'); t.value=teksti; t.select(); document.execCommand('copy'); }
+    tilaRivi.textContent = mika + ' kopioitu leikepöydälle.';
+    clearTimeout(tilaRivi._t); tilaRivi._t = setTimeout(()=>tilaRivi.textContent='', 4000);
+  }
+  function avaa(id, siirry){
+    const tab = document.getElementById('tab-' + id); if (!tab) return;
+    const ryhma = tab.dataset.ryhma;
+    document.querySelectorAll('[role=tab][data-ryhma="'+ryhma+'"]').forEach(b => b.setAttribute('aria-selected', b === tab));
+    document.querySelectorAll('[role=tabpanel][data-ryhma="'+ryhma+'"]').forEach(p => p.hidden = p.id !== 'v-' + id);
+    if (siirry) document.getElementById('v-' + id).scrollIntoView({block:'start'});
+  }
+  document.querySelectorAll('[role=tab]').forEach(b => {
+    b.addEventListener('click', () => avaa(b.id.slice(4)));
+    b.addEventListener('keydown', e => {
+      if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+      const kaikki = [...document.querySelectorAll('[role=tab][data-ryhma="'+b.dataset.ryhma+'"]')];
+      const i = (kaikki.indexOf(b) + (e.key === 'ArrowRight' ? 1 : kaikki.length - 1)) % kaikki.length;
+      kaikki[i].focus(); avaa(kaikki[i].id.slice(4));
+    });
+  });
+  document.querySelectorAll('[data-avaa]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); avaa(a.dataset.avaa, true); history.replaceState(null, '', '#v-' + a.dataset.avaa); }));
+  if (location.hash.startsWith('#v-')) avaa(location.hash.slice(3), true);
+
+  document.querySelectorAll('.viestikortti').forEach(k => {
+    const tila = k.querySelector('.tila'), img = k.querySelector('.esikatselu img'), laatikko = k.querySelector('.esikatselu');
+    k.querySelectorAll('[data-nakyma]').forEach(b => b.addEventListener('click', () => {
+      const mob = b.dataset.nakyma === 'mobiili';
+      img.src = mob ? img.dataset.mobiili : img.dataset.tyopoyta;
+      laatikko.classList.toggle('mobiili', mob);
+      k.querySelectorAll('[data-nakyma]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    }));
+    k.querySelectorAll('[data-kopioi]').forEach(b => b.addEventListener('click', () =>
+      kopioi(k.querySelector('[data-kentta="'+b.dataset.kopioi+'"]').textContent, tila, b.dataset.kopioi === 'aiherivi' ? 'Aiherivi' : 'Esikatseluteksti')));
+    k.querySelector('[data-toiminto="html"]').addEventListener('click', async () => {
+      try {
+        const html = await (await fetch(k.dataset.kansio + 'viesti.html', {cache:'no-store'})).text();
+        kopioi(html, tila, 'HTML-koodi (' + Math.round(new Blob([html]).size/1024) + ' kt)');
+      } catch(e) { tila.textContent = 'HTML-koodia ei saatu ladattua. Avaa HTML-versio ja kopioi koodi sieltä.'; }
+    });
+    k.querySelector('[data-toiminto="txt"]').addEventListener('click', () => kopioi(k.querySelector('pre').textContent, tila, 'Tekstiversio'));
+  });
+})();
+</script>
+</body>
+</html>

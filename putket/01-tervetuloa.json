@@ -1,0 +1,116 @@
+{
+  "id": "tervetuloa",
+  "numero": "01",
+  "nimi": "Tervetuloa-sarja",
+  "tyyppi": "Tervetuloviestisarja",
+  "lappu": "Tervetulo",
+  "lyhyesti": "Kolme viestiä viidessä päivässä: kuka kirjoittaa, keitä tiimissä on ja mistä tilaaja haluaa kuulla lisää.",
+  "kuvaus": "Ensimmäinen ja tärkein automaatio. Uusi tilaaja saa heti viestin, joka kertoo, mistä LohiAI-matkassa on kyse ja mistä kannattaa aloittaa. Kolmas viesti kysyy yhdellä klikkauksella, mikä aihe kiinnostaa eniten, ja klikkaus ohjaa tilaajan oikeaan jatkoputkeen.",
+  "laukaisija": "Uusi tilaaja antaa markkinointiluvan (uutiskirjeen tilauslomake).",
+  "tavoite": "Esitellä LohiAI ja saada tilaaja kertomaan kiinnostuksensa ensimmäisen viikon aikana.",
+  "kohderyhma": "Kaikki uudet tilaajat, joilla on voimassa oleva sähköpostilupa.",
+  "poistuminen": [
+    "Tilaaja perui tilauksen.",
+    "Tilaaja on jo saanut tervetuloviestit aiemmin (ei uudelleen samalle osoitteelle)."
+  ],
+  "mittarit": [
+    "Avausprosentti viesti kerrallaan (vertaa viikkokirjeeseen)",
+    "Klikkausprosentti ja CTA:n klikkaukset",
+    "Kiinnostuksen valinneiden osuus viestissä 3",
+    "Peruutukset ensimmäisen viikon aikana"
+  ],
+  "custobar": [
+    "Automaatio → Uusi automaatio → aloitusehdoksi ”Asiakas antaa sähköpostiluvan”.",
+    "Lisää viestit 1–3 ja väliin odotukset 2 päivää ja 3 päivää.",
+    "Viestin 3 kiinnostuslinkeille tagit kiinnostus_automaatiot, kiinnostus_seo ja kiinnostus_mainonta (linkin klikkaus → lisää tagi).",
+    "Tagi käynnistää putken 02 Opintopolku."
+  ],
+  "viestit": [
+    {
+      "id": "tervetuloa-1",
+      "ajoitus": "Heti tilauksen jälkeen",
+      "aiherivi": "Tervetuloa mukaan LohiAI-tekoälymatkalle",
+      "preheader": "Kerron, mitä kirjeistä saat ja mistä kannattaa aloittaa – ensimmäinen askel vie pari minuuttia.",
+      "ylaotsikko": "Tervetuloa",
+      "otsikko": "Kiva, että lähdit mukaan",
+      "ingressi": "Olen Juha ”Lohi” Salonen, ja **opettelen hyödyntämään tekoälyä markkinoinnissa, datassa ja verkkosivuilla** päivä kerrallaan.",
+      "kuva": "juha.jpg",
+      "kuva_alt": "Piirroskuva: silmälasipäinen mies vihreässä lippalakissa vilkuttaa järvimaiseman edessä, vieressä hymyilevä tietopilvi.",
+      "kappaleet": [
+        "Matka alkoi 14.11.2026, kun otin Claude Pron käyttöön. Siitä lähtien olen kirjannut jokaisen vaiheen LohiAI-sivuston aikajanalle: mitä tehtiin, miten se toimii ja mitä sillä saavutetaan.",
+        "Taustani on verkkokaupassa, CRM:ssä ja markkinointiautomaatiossa yli 20 vuoden ajalta. Siksi kirjeissä puhutaan ennen kaikkea siitä, miten tekoäly auttaa käytännön markkinointityössä."
+      ],
+      "lista_otsikko": "Tätä saat sähköpostiisi",
+      "lista": [
+        "**Viikkokirjeen** kerran viikossa: uusimmat vaiheet ja projektit.",
+        "**Lyhyitä oppaita** siitä, miten tekoäly on kytketty arjen työkaluihin.",
+        "**Vain tehtyä ja opittua:** kerron asioista, joita olen oikeasti kokeillut."
+      ],
+      "hyoty": "**Hyvä aloituspaikka:** aikajana näyttää koko matkan ensimmäisestä päivästä tähän hetkeen. Lukemiseen menee pari minuuttia.",
+      "cta_teksti": "Katso aikajana",
+      "cta_url": "https://lohiai.wordpress.com/",
+      "lopputervehdys": "Mukavaa, että olet mukana,",
+      "ps": "Vastaa tähän viestiin ja kerro, mikä tekoälyssä sinua kiinnostaa eniten. Luen vastaukset itse."
+    },
+    {
+      "id": "tervetuloa-2",
+      "ajoitus": "2 päivää viestin 1 jälkeen",
+      "aiherivi": "Tutustu tiimiin: viisi tekoälyagenttia",
+      "preheader": "Sherlock, John Dalton, Tove, Zuckerberg ja Stefu – jokaisella on oma tehtävänsä projekteissa.",
+      "ylaotsikko": "Tiimi projektien takana",
+      "otsikko": "Viisi agenttia, viisi tehtävää",
+      "ingressi": "Projekteissani työskentelee **viisi tekoälyagenttia**, ja jokaisella on oma selkeä tehtävänsä.",
+      "kappaleet": [
+        "Nimet on lainattu ihmisiltä, joiden tarina sopii agentin työhön. Kun tehtävät on jaettu nimetyille agenteille, on helppo hahmottaa, kuka tekee mitäkin."
+      ],
+      "lista_otsikko": "Tässä tiimi",
+      "lista": [
+        "**Sherlock** seuraa kilpailijoiden tuotteita, hintoja ja kampanjoita.",
+        "**John Dalton** tarkastaa verkkosivujen saavutettavuuden ja löydettävyyden.",
+        "**Tove** rakentaa ja ylläpitää LohiAI-sivustoa: sekä sanat että kuvat.",
+        "**Zuckerberg** tekee sivuston sisällöstä somemainoksia Metan kanaviin.",
+        "**Stefu** hoitaa Custobarin sähköpostit ja asiakasdatan, myös tämän viestin."
+      ],
+      "hyoty": "**Yhteinen sääntö:** mitään ei julkaista ilman hyväksyntääni. Agentit tekevät raskaan työn, ja ihminen päättää viimeisen sanan.",
+      "cta_teksti": "Tutustu agentteihin",
+      "cta_url": "https://lohiai.wordpress.com/projektit/",
+      "ps": "Daltonin nimen takana on hyvä tarina: John Dalton oli itse värisokea ja kuvasi ilmiön ensimmäisenä tieteellisesti vuonna 1794."
+    },
+    {
+      "id": "tervetuloa-3",
+      "ajoitus": "3 päivää viestin 2 jälkeen",
+      "aiherivi": "Mistä aiheesta haluat kuulla lisää?",
+      "preheader": "Valitse yksi kolmesta aiheesta, niin osaan lähettää sinulle juuri sinua kiinnostavia vinkkejä.",
+      "ylaotsikko": "Yksi klikkaus",
+      "otsikko": "Kerro, mikä sinua kiinnostaa",
+      "ingressi": "Viimeinen tervetuloviesti: **yhdellä klikkauksella kerrot, mistä haluat kuulla lisää.**",
+      "kappaleet": [
+        "Klikkaus tallentuu kiinnostukseksi, ja sen perusteella saat jatkossa osuvampia viestejä. Mitään lomaketta ei tarvitse täyttää."
+      ],
+      "valinnat_otsikko": "Valitse aihe",
+      "valinnat": [
+        {
+          "teksti": "Markkinoinnin automaatiot ja uutiskirjeet",
+          "kuvaus": "Viikkokirje, automaattiset hintavertailut ja sähköpostiputket",
+          "url": "https://lohiai.wordpress.com/projektit/viikkokirjeet/",
+          "tagi": "kiinnostus_automaatiot"
+        },
+        {
+          "teksti": "Saavutettavuus, SEO ja GEO",
+          "kuvaus": "Löytyykö sivu hakukoneista ja tekoälyjen vastauksista",
+          "url": "https://lohiai.wordpress.com/projektit/sivutarkastaja/",
+          "tagi": "kiinnostus_seo"
+        },
+        {
+          "teksti": "Somemainonta ja kampanjat",
+          "kuvaus": "Mainokset ja kampanjarakenne suoraan sivuston sisällöstä",
+          "url": "https://lohiai.wordpress.com/projektit/metamainonta-simulaattori/",
+          "tagi": "kiinnostus_mainonta"
+        }
+      ],
+      "cta_teksti": "Katso kaikki projektit",
+      "cta_url": "https://lohiai.wordpress.com/projektit/",
+      "ps": "Jos et valitse mitään, ei hätää: viikkokirje tulee silti kerran viikossa."
+    }
+  ]
+}

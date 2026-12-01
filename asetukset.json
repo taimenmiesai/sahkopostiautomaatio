@@ -1,0 +1,57 @@
+{
+  "_ohje": "Kaikkien automaatioputkien pysyvät asetukset. Custobarin tagit: --weblink-- (avaa selaimessa), --unsubscribe_link-- (peruutus) ja --first_name-- (etunimi). Vaihda CUSTOBAR_-alkuiset arvot oikeiksi ennen ensimmäistä lähetystä; tyhjä arvo jättää linkin pois. Kun teet putket toiselle sivustolle, vaihda brändi, sivusto_url, yhteystiedot ja värit.",
+  "julkaisu_url": "https://taimenmiesai.github.io/sahkopostiautomaatio",
+  "sivusto_url": "https://lohiai.wordpress.com",
+  "brandi": "LohiAI",
+  "tagline": "Tekoälymatka 14.11.2026 alkaen",
+  "lahettaja_nimi": "Juha / LohiAI",
+  "lahettaja_osoite": "taimenmies@gmail.com",
+  "allekirjoitus": "Juha",
+  "yhteys_email": "taimenmies@gmail.com",
+  "yritys": "Juha Salonen · LohiAI",
+  "postiosoite": "Vantaa",
+  "tilauksen_syy": "Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.",
+  "peruutus_url": "--unsubscribe_link--",
+  "asetukset_url": "",
+  "tietosuoja_url": "CUSTOBAR_TIETOSUOJASELOSTE",
+  "etunimi_tagi": "--first_name--",
+  "utm": {
+    "utm_source": "automaatio",
+    "utm_medium": "email"
+  },
+  "some": [
+    {
+      "nimi": "LinkedIn",
+      "url": "https://www.linkedin.com/in/juha-salonen-97bb3544/"
+    },
+    {
+      "nimi": "Instagram",
+      "url": "https://www.instagram.com/taimenmies/"
+    },
+    {
+      "nimi": "TikTok",
+      "url": "https://www.tiktok.com/@taimenmies"
+    },
+    {
+      "nimi": "Blogi",
+      "url": "https://taimenmies.blogspot.com"
+    }
+  ],
+  "varit": {
+    "tumma": "#21231E",
+    "teksti": "#21231E",
+    "teksti_toissijainen": "#3D3D3D",
+    "harmaa": "#656565",
+    "korostus": "#F57C00",
+    "korostus_tumma": "#B35600",
+    "korostus_vaalea": "#FFB74D",
+    "pohja_lammin": "#FFF6EB",
+    "reuna": "#EBEBF3",
+    "ulkoreunus": "#F4F4F4",
+    "valkoinen": "#FFFFFF",
+    "footer_teksti": "#FAFFF7"
+  },
+  "footer_iskulause": "Tehdään asiakkuuksista kasvua – yhdessä.",
+  "lisatty": "1.12.2026",
+  "agentti": "Stefu"
+}

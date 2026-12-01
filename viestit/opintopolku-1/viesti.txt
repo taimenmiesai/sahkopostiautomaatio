@@ -1,0 +1,33 @@
+LohiAI – Opintopolku: tekoäly markkinoinnin apuna
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/opintopolku-1/viesti.html
+
+OPINTOPOLKU · OSA 1/4
+Tekoäly, joka ei vain neuvo vaan tekee
+
+Hei --first_name--! Tervetuloa neljän viestin opintopolulle. Ensimmäisenä aiheena on se, miten tekoäly pääsee käsiksi arjen työkaluihin.
+
+Taustalla on MCP (Model Context Protocol) (https://modelcontextprotocol.io/), avoin standardi, jonka avulla tekoäly voi käyttää muita palveluita. Kun palvelulla on MCP-liitäntä, tekoäly osaa käyttää sitä ilman erillistä räätälöintiä.
+
+Liitännäinen kytketään omilla tunnuksilla, ja minä päätän, mihin palveluihin Claude pääsee. Tärkeissä muutoksissa, kuten julkaisussa, Claude kysyy ensin lupaa.
+
+Esimerkkejä kytkennöistä
+1. Gmail: Claude lukee ja hakee viestejä.
+2. WordPress: koko LohiAI-sivusto rakennettiin keskustelemalla.
+3. Google Search Console: sivusto Googlen hakuun muutamassa minuutissa.
+4. Google Drive: mainoskuvat tallentuvat suoraan kansioon.
+
+Mitä hyötyä? Sivustoa, raportteja ja automaatioita voi rakentaa pelkästään kirjoittamalla, mitä haluaa.
+
+Katso liitännäiset kaavioina: https://lohiai.wordpress.com/liitannaiset/?utm_source=automaatio&utm_medium=email&utm_campaign=opintopolku&utm_content=opintopolku-1-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Seuraavassa osassa kerron, miten rutiinit siirtyvät automaatiolle. Esimerkkinä on hintavertailu, joka käynnistyy joka aamu klo 6.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com

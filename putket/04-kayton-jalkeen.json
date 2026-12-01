@@ -1,0 +1,63 @@
+{
+  "id": "kayton-jalkeen",
+  "numero": "04",
+  "nimi": "Kokeilun jälkeen: vinkit ja palaute",
+  "tyyppi": "Käytön jälkeinen seuranta ja palautepyyntö",
+  "lappu": "Seuranta ja palaute",
+  "lyhyesti": "Kiitos ja kolme vinkkiä raportin lukemiseen, viikon päästä yksi palautekysymys.",
+  "kuvaus": "Ostoksen jälkeisen seurannan vastine. Kun tilaaja on avannut Sivutarkastajan, hän saa kahden päivän päästä kolme vinkkiä raportin tulkintaan. Viikon kuluttua kysytään yksi kysymys: mikä toimi ja mitä jäit kaipaamaan. Vastaukset ohjaavat palvelun kehitystä.",
+  "laukaisija": "Tilaaja klikkaa Sivutarkastajan linkkiä missä tahansa LohiAI-viestissä.",
+  "tavoite": "Auttaa hyödyntämään tarkastusta ja kerätä palautetta palvelun kehittämiseen.",
+  "kohderyhma": "Tilaajat, jotka ovat klikanneet Sivutarkastajaan.",
+  "poistuminen": [
+    "Putki on jo käyty läpi (ei toistu).",
+    "Tilaaja perui tilauksen."
+  ],
+  "mittarit": [
+    "Sivutarkastajan uudelleenkäynnit viestistä 1",
+    "Palautevastausten määrä viestistä 2",
+    "Palautteen pohjalta tehdyt parannukset"
+  ],
+  "custobar": [
+    "Aloitusehto: linkin klikkaus, jonka osoite sisältää sivutarkastaja.onrender.com.",
+    "Odota 2 päivää → viesti 1 → odota 5 päivää → viesti 2.",
+    "Lisää lopuksi tagi sivutarkastaja_palaute_pyydetty."
+  ],
+  "viestit": [
+    {
+      "id": "kayton-jalkeen-1",
+      "ajoitus": "2 päivää ensimmäisen klikkauksen jälkeen",
+      "aiherivi": "Näin luet Sivutarkastajan raporttia",
+      "preheader": "Kolme vinkkiä tulosten tulkintaan ja korjausten seurantaan, jotta raportista on eniten hyötyä.",
+      "ylaotsikko": "Kiitos, että kokeilit",
+      "otsikko": "Raportista korjauslistaksi",
+      "ingressi": "Kiitos, että kokeilit Sivutarkastajaa. **Tässä kolme vinkkiä, joilla raportista on eniten hyötyä.**",
+      "kappaleet": [],
+      "lista_otsikko": "Kolme vinkkiä",
+      "lista": [
+        "**Aloita kontrasteista:** tekstin ja taustan kontrastin pitää olla vähintään 4,5:1, isolla tekstillä 3:1.",
+        "**Katso värisokean näkymä:** tieto ei saa olla pelkän värin varassa, joten alleviivaa esimerkiksi linkit.",
+        "**Tarkasta uudelleen korjausten jälkeen:** arkisto näyttää, paraneeko tulos."
+      ],
+      "hyoty": "**Muista myös löydettävyys:** SEO- ja GEO-osio kertoo, löytyykö sivu hakukoneista ja tekoälyjen vastauksista.",
+      "cta_teksti": "Avaa Sivutarkastaja",
+      "cta_url": "https://sivutarkastaja.onrender.com/",
+      "ps": "Raportin voi jakaa linkillä tai tallentaa PDF:ksi. Se on kätevä tapa näyttää korjauslista myös sivuston tekijälle."
+    },
+    {
+      "id": "kayton-jalkeen-2",
+      "ajoitus": "5 päivää viestin 1 jälkeen",
+      "aiherivi": "Yksi kysymys Sivutarkastajasta",
+      "preheader": "Mikä tarkastuksessa toimi ja mitä jäit kaipaamaan? Vastaa suoraan tähän viestiin.",
+      "ylaotsikko": "Palaute",
+      "otsikko": "Mitä jäit kaipaamaan?",
+      "ingressi": "Rakennan Sivutarkastajaa koko ajan eteenpäin, ja **sinun palautteesi ohjaa, mitä teen seuraavaksi.**",
+      "kappaleet": [
+        "Vastaa tähän viestiin yhdellä virkkeellä: mikä tarkastuksessa oli hyödyllisintä, tai mitä jäit kaipaamaan? Luen jokaisen vastauksen."
+      ],
+      "cta_teksti": "Lähetä palautetta",
+      "cta_url": "mailto:taimenmies@gmail.com?subject=Palaute%20Sivutarkastajasta",
+      "ps": "Jos Sivutarkastajasta oli hyötyä, vinkkaa siitä kollegallesi. Palvelu löytyy osoitteesta [sivutarkastaja.onrender.com](https://sivutarkastaja.onrender.com/)."
+    }
+  ]
+}

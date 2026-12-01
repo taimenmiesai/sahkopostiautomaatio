@@ -1,0 +1,27 @@
+LohiAI – Opintopolku: tekoäly markkinoinnin apuna
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/opintopolku-3/viesti.html
+
+OPINTOPOLKU · OSA 3/4
+Mainonta valmiiksi ennen ensimmäistä euroa
+
+Hei --first_name--! Kolmas osa näyttää, miten sivuston sisällöstä syntyy somemainoksia automaattisesti, ensin simulaationa.
+
+Metamainonta-simulaattori tekee jokaiselle mainossarjalle yhden ydinviestin ja hakusanan sekä kolme muotoa: syötepostauksen, kuvajulkaisun ja tarinan. Kuvat tallentuvat Driveen, ja mainokset ohjaavat liikenteen takaisin sivustolle.
+
+Meta-yhteys on pois päältä, joten mitään ei julkaista eikä makseta. Koko ketjun näkee ennen ensimmäistäkään julkaisua.
+
+Mitä hyötyä? Mainonnan voi testata ja hioa kokonaan ennen kuin euroakaan käytetään.
+
+Avaa simulaattori: https://taimenmiesai.github.io/metamainonta/
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Simulaattorin moottori on Zuckerberg-agentti. Nimi viittaa Mark Zuckerbergiin, joka perusti Facebookin ja johtaa nykyään Metaa.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com

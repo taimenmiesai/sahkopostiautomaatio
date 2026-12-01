@@ -1,0 +1,125 @@
+{
+  "id": "opintopolku",
+  "numero": "02",
+  "nimi": "Opintopolku: tekoäly markkinoinnin apuna",
+  "tyyppi": "Liidien nurturointi",
+  "lappu": "Nurturointi",
+  "lyhyesti": "Neljän viestin sarja, joka vie kiinnostuneen tilaajan liitännäisistä automaatioihin, mainontaan ja agentteihin.",
+  "kuvaus": "Kun tilaaja on kertonut kiinnostuksensa, hän saa neljän osan opintopolun. Jokainen osa esittelee yhden LohiAI-matkan vaiheen ja vie syvemmälle. Viimeinen viesti kokoaa opitun ja kutsuu tutustumaan Juhaan ja ottamaan yhteyttä.",
+  "laukaisija": "Tilaaja saa jonkin kiinnostus_-tagin (klikkaus tervetulosarjan viestissä 3).",
+  "tavoite": "Syventää kiinnostusta ja ohjata lukija Minusta-sivulle ja yhteydenottoon.",
+  "kohderyhma": "Tilaajat, joilla on tagi kiinnostus_automaatiot, kiinnostus_seo tai kiinnostus_mainonta.",
+  "poistuminen": [
+    "Tilaaja perui tilauksen.",
+    "Tilaaja on jo käynyt opintopolun läpi."
+  ],
+  "mittarit": [
+    "Klikkausprosentti osittain: missä kohdassa kiinnostus hiipuu",
+    "Minusta-sivun käynnit viestistä 4 (UTM)",
+    "Vastaukset ja yhteydenotot"
+  ],
+  "custobar": [
+    "Aloitusehto: asiakkaalle lisätään tagi, joka alkaa kiinnostus_.",
+    "Viestit 1–4, odotukset 3, 3 ja 4 päivää.",
+    "Viestin 4 jälkeen lisää tagi opintopolku_valmis, jotta sarja ei ala uudelleen."
+  ],
+  "viestit": [
+    {
+      "id": "opintopolku-1",
+      "ajoitus": "Heti, kun kiinnostus on valittu",
+      "aiherivi": "Osa 1/4: Miten tekoäly pääsee työkaluihin",
+      "preheader": "Liitännäinen toimii kuin USB-liitäntä: kun palvelulla on se, tekoäly osaa käyttää sitä.",
+      "ylaotsikko": "Opintopolku · osa 1/4",
+      "otsikko": "Tekoäly, joka ei vain neuvo vaan tekee",
+      "ingressi": "Tervetuloa neljän viestin opintopolulle. Ensimmäisenä aiheena on se, **miten tekoäly pääsee käsiksi arjen työkaluihin**.",
+      "kuva": "liitannaiset.jpg",
+      "kuva_alt": "Piirroskuva: mies istuu kannettavan tietokoneen ääressä iltaisen järvimaiseman edessä, hymyilevä tietopilvi vieressään.",
+      "kappaleet": [
+        "Taustalla on [MCP (Model Context Protocol)](https://modelcontextprotocol.io/), avoin standardi, jonka avulla tekoäly voi käyttää muita palveluita. Kun palvelulla on MCP-liitäntä, tekoäly osaa käyttää sitä ilman erillistä räätälöintiä.",
+        "Liitännäinen kytketään omilla tunnuksilla, ja minä päätän, mihin palveluihin Claude pääsee. **Tärkeissä muutoksissa, kuten julkaisussa, Claude kysyy ensin lupaa.**"
+      ],
+      "lista_otsikko": "Esimerkkejä kytkennöistä",
+      "lista": [
+        "**Gmail:** Claude lukee ja hakee viestejä.",
+        "**WordPress:** koko LohiAI-sivusto rakennettiin keskustelemalla.",
+        "**Google Search Console:** sivusto Googlen hakuun muutamassa minuutissa.",
+        "**Google Drive:** mainoskuvat tallentuvat suoraan kansioon."
+      ],
+      "hyoty": "**Mitä hyötyä?** Sivustoa, raportteja ja automaatioita voi rakentaa pelkästään kirjoittamalla, mitä haluaa.",
+      "cta_teksti": "Katso liitännäiset kaavioina",
+      "cta_url": "https://lohiai.wordpress.com/liitannaiset/",
+      "ps": "Seuraavassa osassa kerron, miten rutiinit siirtyvät automaatiolle. Esimerkkinä on hintavertailu, joka käynnistyy joka aamu klo 6."
+    },
+    {
+      "id": "opintopolku-2",
+      "ajoitus": "3 päivää osan 1 jälkeen",
+      "aiherivi": "Osa 2/4: Kun automaatio hoitaa rutiinit",
+      "preheader": "Hintavertailu käynnistyy joka aamu klo 6 ja tekee hintaeroista lakitarkistetut mainokset.",
+      "ylaotsikko": "Opintopolku · osa 2/4",
+      "otsikko": "Kone tekee, ihminen julkaisee",
+      "ingressi": "Toinen osa kertoo, **miten toistuvat työt siirtyvät automaatiolle** ja miksi julkaisupäätös jää silti ihmiselle.",
+      "kuva": "mainoskoneisto.jpg",
+      "kuva_alt": "Piirroskuva: mies istuu kivellä järven rannalla kahvikuppi kädessä, ympärillä leijuu rattaita, herätyskelloja ja kirjekuoria, joita tietopilvi ohjaa.",
+      "kappaleet": [
+        "Ensimmäinen automaatio vertaa kelojen hintoja kolmessa verkkokaupassa. Se poimii suurimmat hintaerot ja tekee niistä mainokset, joiden mainosväite tarkistetaan joka ajossa."
+      ],
+      "lista_otsikko": "Näin ajo etenee",
+      "lista": [
+        "**Klo 6** ajastettu ajo käynnistyy.",
+        "**Hinnat** haetaan omasta kaupasta ja kahdelta kilpailijalta.",
+        "**EAN-koodit** yhdistävät 243 yhteistä tuotetta.",
+        "**Lakitarkistus** vertaa alimpaan hintaan 30 päivän ajalta.",
+        "**Mainokset** tallentuvat valmiina Driveen."
+      ],
+      "hyoty": "**Opittua:** automaatio voi tehdä työn valmiiksi, mutta julkaisupäätös kannattaa jättää ihmiselle.",
+      "cta_teksti": "Lue automaatioista",
+      "cta_url": "https://lohiai.wordpress.com/#vaihe-9",
+      "ps": "Hintavertailusta kasvoi myöhemmin oma projekti: [Kilpailijavertailu](https://taimenmiesai.github.io/kilpailijavertailu/) vertaa kolmen kalastusvälinekaupan etusivuja, kampanjoita ja hintoja."
+    },
+    {
+      "id": "opintopolku-3",
+      "ajoitus": "3 päivää osan 2 jälkeen",
+      "aiherivi": "Osa 3/4: Somemainokset sivuston sisällöstä",
+      "preheader": "Simulaattori näyttää, miten yhdestä sivusta syntyy syötepostaus, kuvajulkaisu ja tarina.",
+      "ylaotsikko": "Opintopolku · osa 3/4",
+      "otsikko": "Mainonta valmiiksi ennen ensimmäistä euroa",
+      "ingressi": "Kolmas osa näyttää, **miten sivuston sisällöstä syntyy somemainoksia automaattisesti**, ensin simulaationa.",
+      "kuva": "hakukoneet.jpg",
+      "kuva_alt": "Piirroskuva: mies kuvaa videokameralla järvimaisemaa, ja hymyilevä tietopilvi pitelee suurennuslasia.",
+      "kappaleet": [
+        "Metamainonta-simulaattori tekee jokaiselle mainossarjalle yhden ydinviestin ja hakusanan sekä kolme muotoa: syötepostauksen, kuvajulkaisun ja tarinan. Kuvat tallentuvat Driveen, ja mainokset ohjaavat liikenteen takaisin sivustolle.",
+        "Meta-yhteys on pois päältä, joten mitään ei julkaista eikä makseta. **Koko ketjun näkee ennen ensimmäistäkään julkaisua.**"
+      ],
+      "hyoty": "**Mitä hyötyä?** Mainonnan voi testata ja hioa kokonaan ennen kuin euroakaan käytetään.",
+      "cta_teksti": "Avaa simulaattori",
+      "cta_url": "https://taimenmiesai.github.io/metamainonta/",
+      "ps": "Simulaattorin moottori on Zuckerberg-agentti. Nimi viittaa Mark Zuckerbergiin, joka perusti Facebookin ja johtaa nykyään Metaa."
+    },
+    {
+      "id": "opintopolku-4",
+      "ajoitus": "4 päivää osan 3 jälkeen",
+      "aiherivi": "Osa 4/4: Koko kampanja yhdestä osoitteesta",
+      "preheader": "Kokoaja tekee sivuston osoitteesta kampanjarakenteen, Meta-mainokset ja uutiskirjeen.",
+      "ylaotsikko": "Opintopolku · osa 4/4",
+      "otsikko": "Agentit tekevät, ihminen päättää",
+      "ingressi": "Viimeinen osa kokoaa palaset yhteen: **Kokoajaan syötetään vain verkkosivuston osoite**.",
+      "kuva": "kokoaja.jpg",
+      "kuva_alt": "Piirroskuva: mies vilkuttaa kesäisellä niityllä mutkittelevan polun varrella, vieressä hymyilevä tietopilvi.",
+      "kappaleet": [
+        "Agentit John Dalton, Zuckerberg ja Stefu tekevät osoitteesta kampanjarakenteen, Meta-mainokset ja Custobar-uutiskirjeen sivuston omalla ilmeellä. Mitään ei julkaista, vaan kaikki jää tarkistettavaksi.",
+        "Kampanjan pohjatyö, joka veisi tavallisesti päiviä, valmistuu nopeasti ja näyttää heti yrityksen omalta."
+      ],
+      "lista_otsikko": "Opintopolun neljä askelta",
+      "lista": [
+        "**Liitännäiset** antavat tekoälylle pääsyn työkaluihin.",
+        "**Automaatiot** hoitavat toistuvat rutiinit.",
+        "**Simulaattori** testaa mainonnan ennen kuluja.",
+        "**Agentit** kokoavat kampanjan, ja ihminen hyväksyy sen."
+      ],
+      "hyoty": "**Jutellaanko?** Olen verkkokaupan, CRM:n ja markkinointiautomaation ammattilainen. Nykyinen työvelvoitteeni päättyy 28.2.2027, ja olen valmis uusiin haasteisiin.",
+      "cta_teksti": "Tutustu minuun",
+      "cta_url": "https://lohiai.wordpress.com/minusta/",
+      "ps": "Kokoaja on omassa käytössäni, joten sille ei ole julkista linkkiä. [Projektisivulla](https://lohiai.wordpress.com/projektit/kokoaja/) näet, miten se toimii."
+    }
+  ]
+}

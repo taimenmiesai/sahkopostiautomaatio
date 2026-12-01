@@ -1,0 +1,397 @@
+{#- Sivuston pohja. Ulkoasu seuraa LohiAI-sivuston projektisivuja
+    (https://lohiai.wordpress.com/projektit/viikkokirjeet/): oranssi AI-ribboni,
+    tumma kansikuva oranssilla reunalla, yläotsikot, kortit oranssilla yläreunalla
+    ja tumma ”Lisää projekteja” -kaista. -#}
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LohiAI – sähköpostiautomaatiot</title>
+<meta name="description" content="LohiAI-sähköpostiautomaatiot: {{ putket|length }} valmista automaatioputkea ja {{ viesteja }} viestiä Custobariin. Tervetuloviestit, opintopolku, muistutukset, palaute, uudelleenaktivointi ja viikkokirje.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23F57C00'/%3E%3C/svg%3E">
+<style>
+  :root{--tumma:#21231E;--teksti:#454545;--harmaa:#656565;--oranssi:#F57C00;--oranssi-tumma:#B35600;--oranssi-vaalea:#FFB74D;--lammin:#FFF6EB;--reuna:#EBEBF3;--vaalea:#FAFFF7;--ok:#1B5E20;--ok-tausta:#E8F5E9;--varo:#8A5300;--virhe:#B3261E}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;font-family:Helvetica,Arial,sans-serif;color:var(--tumma);background:#fff;line-height:1.55;font-size:17px}
+  a{color:var(--oranssi-tumma)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--tumma);outline-offset:2px}
+  .ribboni{background:var(--oranssi);color:var(--tumma);text-align:center;font-weight:800;padding:12px 16px;font-size:clamp(.9rem,2.5vw,1.05rem);line-height:1.35}
+  .ribboni a{color:inherit}
+  .sisa{max-width:1140px;margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid var(--reuna)}
+  .ylapalkki{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;padding:12px 20px;flex-wrap:wrap}
+  .brandi{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tumma)}
+  .piste{width:16px;height:16px;border-radius:50%;background:var(--oranssi);flex:none}
+  .brandi b{font-size:20px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.15}
+  .brandi small{color:var(--harmaa);font-size:12.5px}
+  nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+  nav a{color:var(--tumma);font-weight:700;text-decoration:none;font-size:.95rem;padding:6px 0}
+  nav a:hover{text-decoration:underline}
+
+  .kansi{position:relative;min-height:520px;display:flex;align-items:center;color:#fff;background:#171914 url(kuvat/mainoskoneisto.jpg) center/cover no-repeat;padding:80px 0}
+  .kansi::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,25,20,.9) 0%,rgba(23,25,20,.66) 50%,rgba(23,25,20,.2) 100%)}
+  .kansi .sisa{position:relative;width:100%}
+  .kansi .ryhma{border-left:6px solid var(--oranssi);padding-left:28px;max-width:660px}
+  .kansi .ylaots{color:var(--oranssi-vaalea)}
+  .kansi .ylaots a{color:inherit}
+  .kansi h1{font-size:clamp(1.6rem,5vw,3.1rem);line-height:1.08;margin:12px 0 16px;font-weight:800;letter-spacing:-.01em}
+  .kansi p.iso{font-size:1.2rem;margin:0 0 24px}
+  .pilleri{display:inline-block;background:var(--oranssi);color:var(--tumma);font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none;min-height:44px}
+  .pilleri:hover{background:var(--oranssi-vaalea)}
+
+  .osio{padding:72px 0}
+  .osio.vaalea{background:var(--vaalea)}
+  .osio.tumma{background:var(--tumma);color:#fff}
+  .ylaots{margin:0;color:var(--oranssi-tumma);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  .tumma .ylaots{color:var(--oranssi-vaalea)}
+  h2{margin:8px 0 12px;font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;line-height:1.1}
+  h3{font-weight:800;line-height:1.25}
+  h1,h2,h3{overflow-wrap:break-word}
+  .ingressi{color:var(--teksti);font-size:1.1rem;max-width:760px;margin:0 0 14px}
+  .himmea{color:var(--harmaa)}
+
+  .lyhyesti{display:flex;flex-wrap:wrap;gap:32px}
+  .lyhyesti > div:first-child{flex:2 1 420px;min-width:0}
+  .projektikortti{flex:1 1 260px;min-width:0;background:var(--vaalea);border:1px solid var(--reuna);border-top:6px solid var(--oranssi);border-radius:12px;padding:20px}
+  .projektikortti dl{margin:0;color:var(--teksti);font-size:.95rem}
+  .projektikortti dt{font-weight:800;color:var(--tumma)}
+  .projektikortti dd{margin:0 0 10px}
+
+  .kortit{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px}
+  .kortti{flex:1 1 220px;min-width:0;background:#fff;border:1px solid var(--reuna);border-top:6px solid var(--oranssi);border-radius:12px;padding:24px}
+  .kortti h3{margin:0 0 8px;font-size:1.2rem}
+  .kortti p{margin:0;color:var(--harmaa)}
+
+  .putkikortit{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:24px}
+  .putkikortti{display:flex;flex-direction:column;background:#fff;border:1px solid var(--reuna);border-top:6px solid var(--oranssi);border-radius:12px;padding:24px;text-decoration:none;color:inherit}
+  .putkikortti:hover{border-color:var(--oranssi-vaalea);border-top-color:var(--oranssi)}
+  .putkikortti .rivi{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .numero{margin:0;color:var(--oranssi-tumma);font-size:1.5rem;font-weight:800;line-height:1}
+  .lappu{background:var(--lammin);color:var(--oranssi-tumma);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em;text-align:right}
+  .putkikortti h3{margin:14px 0 8px;font-size:1.25rem}
+  .putkikortti p{margin:0 0 14px;color:var(--harmaa)}
+  .putkikortti .lisa{margin-top:auto;font-weight:800;color:var(--oranssi-tumma)}
+
+  .putki{scroll-margin-top:12px}
+  .putki-yla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+  @media (max-width:880px){.putki-yla{grid-template-columns:1fr}}
+  .kulku{list-style:none;margin:0;padding:0}
+  .kulku li{position:relative;padding:0 0 18px 34px}
+  .kulku li::before{content:"";position:absolute;left:8px;top:22px;bottom:-2px;width:2px;background:var(--reuna)}
+  .kulku li:last-child::before{display:none}
+  .kulku li::after{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--oranssi)}
+  .kulku li.laukaisija::after{background:var(--oranssi)}
+  .kulku li.loppu::after{background:var(--tumma);border-color:var(--tumma)}
+  .kulku .pieni{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--oranssi-tumma)}
+  .kulku .ajoitus{display:block;font-size:.9rem;color:var(--harmaa)}
+  .kulku b{display:block}
+  .kulku a{font-weight:700}
+  .tiedot{background:#fff;border:1px solid var(--reuna);border-radius:12px;padding:20px 22px}
+  .osio.vaalea .tiedot,.osio.vaalea .viestikortti{background:#fff}
+  .tiedot h3{margin:0 0 4px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oranssi-tumma)}
+  .tiedot p,.tiedot ul{margin:0 0 14px;color:var(--teksti);font-size:.97rem}
+  .tiedot ul{padding-left:20px}
+  .tiedot li{margin:2px 0}
+  details summary{cursor:pointer;font-weight:700;color:var(--tumma);min-height:32px}
+  .huomio{background:var(--lammin);border-left:6px solid var(--oranssi);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0 0;color:var(--teksti);font-size:.95rem}
+
+  .valilehdet{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 16px}
+  .valilehdet button{font:inherit;font-size:.95rem;font-weight:700;border:2px solid var(--reuna);background:#fff;color:var(--tumma);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;text-align:left}
+  .valilehdet button[aria-selected="true"]{background:var(--tumma);border-color:var(--tumma);color:#fff}
+  .valilehdet button small{display:block;font-weight:400;font-size:.8rem;opacity:.85}
+  .viestikortti{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;background:var(--vaalea);border:1px solid var(--reuna);border-radius:14px;padding:20px;margin-bottom:24px}
+  @media (max-width:880px){.viestikortti{grid-template-columns:1fr}}
+  .js .viestikortti[hidden]{display:none}
+  .esikatselu{background:#F4F4F4;border-radius:10px;padding:12px;text-align:center}
+  .esikatselu img{max-width:100%;height:auto;display:inline-block;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+  .esikatselu.mobiili img{max-width:390px;width:100%}
+  .esikatselu .kehys{max-height:900px;overflow:auto;border-radius:6px}
+  .valitsin{display:inline-flex;border:1px solid var(--reuna);border-radius:999px;padding:3px;background:#fff;margin-bottom:10px}
+  .valitsin button{font:inherit;font-size:.9rem;border:0;min-height:36px;padding:6px 14px;border-radius:999px;background:transparent;color:var(--teksti);font-weight:700;cursor:pointer}
+  .valitsin button[aria-pressed="true"]{background:var(--tumma);color:#fff}
+  .meta{margin:0}
+  .meta dt{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--harmaa);margin-top:14px}
+  .meta dt:first-child{margin-top:0}
+  .meta dd{margin:4px 0 0;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+  .meta dd span{font-weight:700}
+  .nappi{font:inherit;font-weight:700;border-radius:8px;cursor:pointer;min-height:44px;padding:10px 18px;border:2px solid var(--oranssi-tumma);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:.95rem}
+  .nappi.paa{background:var(--oranssi-tumma);color:#fff}
+  .nappi.paa:hover{background:#8F4500;border-color:#8F4500}
+  .nappi.toissa{background:#fff;color:var(--oranssi-tumma)}
+  .nappi.toissa:hover{background:var(--lammin)}
+  .nappi.pieni{min-height:36px;padding:4px 12px;font-size:.85rem;flex:none}
+  .toiminnot{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+  .tila{min-height:1.5em;font-weight:700;color:var(--ok);margin:6px 0 0;font-size:.95rem}
+  .laskuri{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+  .merkki{border-radius:999px;padding:4px 12px;font-weight:700;font-size:.85rem}
+  .m-ok{background:var(--ok-tausta);color:var(--ok)} .m-varoitus{background:var(--lammin);color:var(--varo)} .m-virhe{background:#FDECEA;color:var(--virhe)}
+  .tarkastukset{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
+  .tarkastukset li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:8px 0;border-top:1px solid var(--reuna)}
+  .tarkastukset li small{grid-column:2;color:var(--harmaa)}
+  .ikoni{font-size:.7rem;font-weight:800;border-radius:6px;padding:2px 6px;text-transform:uppercase;align-self:start}
+  .i-ok{background:var(--ok-tausta);color:var(--ok)} .i-varoitus{background:var(--lammin);color:var(--varo)} .i-virhe{background:#FDECEA;color:var(--virhe)}
+  pre.tekstiversio{white-space:pre-wrap;word-break:break-word;font-size:.85rem;background:#fff;border:1px solid var(--reuna);border-radius:8px;padding:12px;max-height:340px;overflow:auto}
+
+  .vaiheet{display:flex;flex-wrap:wrap;gap:16px;margin:24px 0}
+  .vaiheet .kortti{flex:1 1 200px}
+
+  .ukk{max-width:760px}
+  .ukk h3{margin:24px 0 6px;font-size:1.15rem}
+  .ukk p{margin:0;color:var(--harmaa)}
+  .kaista{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+  .kaista > div:first-child{flex:2 1 320px}
+  .kaista > div:last-child{flex:1 1 200px}
+
+  footer{background:var(--tumma);color:#C9CBC4;padding:36px 0;font-size:.95rem;border-top:1px solid #3A3D35}
+  footer .sisa{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+  footer .ots{color:var(--oranssi-vaalea);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:0 0 6px}
+  footer p{margin:0}
+  footer a{color:#fff}
+  .piilo{position:absolute;left:-9999px;width:1px;height:1px}
+</style>
+</head>
+<body>
+<div class="ribboni">🤖 Tämä sivusto ja viestit on <a href="{{ a.sivusto_url }}/liitannaiset/">tehty kokonaan tekoälyllä</a>: tekstit, kuvat ja ulkoasu</div>
+<header>
+  <div class="ylapalkki" style="max-width:1140px;margin:0 auto">
+    <a class="brandi" href="{{ a.sivusto_url }}/"><span class="piste" aria-hidden="true"></span><span><b>{{ a.brandi }}</b><small>Sähköpostiautomaatiot · {{ a.tagline|lower }}</small></span></a>
+    <nav aria-label="Päävalikko"><a href="{{ a.sivusto_url }}/">Aikajana</a><a href="{{ a.sivusto_url }}/projektit/">Projektit</a><a href="https://taimenmiesai.github.io/sahkoposti/">Viikkokirjeet</a><a href="{{ a.sivusto_url }}/minusta/">Minusta</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="kansi" aria-labelledby="h1">
+  <div class="sisa">
+    <div class="ryhma">
+      <p class="ylaots"><a href="{{ a.sivusto_url }}/projektit/">Projektit</a> › Sähköpostiautomaatiot</p>
+      <h1 id="h1">Sähköpostiautomaatiot: valmiit putket Custobariin</h1>
+      <p class="iso">{{ putket|length }} yleisintä automaatioputkea ja {{ viesteja }} valmista viestiä LohiAI-sivuston sisällöstä. Jokainen viesti on tarkastettu, ja HTML-koodi kopioituu yhdellä painalluksella.</p>
+      <a class="pilleri" href="#putket">Katso putket ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="osio" aria-labelledby="h-lyhyesti">
+  <div class="sisa lyhyesti">
+    <div>
+      <p class="ylaots">Lyhyesti</p>
+      <h2 id="h-lyhyesti">Mitä sähköpostiautomaatiot ovat?</h2>
+      <p class="ingressi"><strong>Sähköpostiautomaatio lähettää viestin automaattisesti sen perusteella, mitä tilaaja tekee:</strong> tilaa uutiskirjeen, tutustuu palveluun, kokeilee sitä tai on pitkään passiivinen. Jokaisessa putkessa on kolme osaa: laukaisija, työnkulku ja personointi.</p>
+      <p class="himmea">Tälle sivulle {{ a.agentti }}-agentti on koonnut yleisimmät putket LohiAI-sivuston aineistosta. Viestien sisältö tulee <a href="{{ a.sivusto_url }}/">aikajanalta</a> ja <a href="{{ a.sivusto_url }}/projektit/">projekteista</a>, ja ulkoasu on sama kuin <a href="https://taimenmiesai.github.io/sahkoposti/">viikkokirjeessä</a>. Mitään ei lähetetä automaattisesti: putket rakennetaan Custobariin ja testataan ensin.</p>
+    </div>
+    <aside class="projektikortti" aria-label="Projektikortti">
+      <p class="ylaots" style="font-size:.75rem;margin-bottom:10px">Projektikortti</p>
+      <dl>
+        <dt>Tila</dt><dd>Valmis tarkistettavaksi</dd>
+        <dt>Lisätty</dt><dd>{{ a.lisatty }}</dd>
+        <dt>Putkia ja viestejä</dt><dd>{{ putket|length }} putkea, {{ viesteja }} viestiä</dd>
+        <dt>Agentti</dt><dd>{{ a.agentti }} (Custobar)</dd>
+        <dt>Aiheet</dt><dd>Sähköposti, Custobar, automaatio</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="osio vaalea" aria-labelledby="h-toimii">
+  <div class="sisa">
+    <p class="ylaots">Näin se toimii</p>
+    <h2 id="h-toimii">Miten putki syntyy?</h2>
+    <div class="kortit">
+      <div class="kortti"><h3>1. Laukaisija</h3><p>Mikä käynnistää putken: tilaus, klikkaus, sivukäynti, ajastus tai pitkä hiljaisuus.</p></div>
+      <div class="kortti"><h3>2. Ajoitus ja ehdot</h3><p>Odotukset viestien välillä ja ehdot, joilla tilaaja siirtyy eteenpäin tai poistuu putkesta.</p></div>
+      <div class="kortti"><h3>3. Viestit</h3><p>Sisältö LohiAI-sivustolta, yksi pää-CTA per viesti ja ulkoasu design-koosteen mukaan.</p></div>
+      <div class="kortti"><h3>4. Tarkastukset</h3><p>Aiherivi, kontrastit, linkit, UTM-seuranta ja lakisääteiset tiedot tarkastetaan ennen Custobaria.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="osio" id="putket" aria-labelledby="h-putket">
+  <div class="sisa">
+    <p class="ylaots">Automaatioputket</p>
+    <h2 id="h-putket">{{ putket|length }} putkea tilaajan koko elinkaarelle</h2>
+    <p class="ingressi">Tervetulosta uudelleenaktivointiin. Valitse putki, niin näet sen kulun, viestit ja Custobar-asetukset.</p>
+    <div class="putkikortit">
+    {% for p in putket %}
+      <a class="putkikortti" href="#putki-{{ p.id }}">
+        <span class="rivi"><span class="numero">{{ p.numero }}</span><span class="lappu">{{ p.lappu }}</span></span>
+        <h3>{{ p.nimi }}</h3>
+        <p>{{ p.lyhyesti }}</p>
+        <span class="lisa">{% if p.viestit %}{{ p.viestit|length }} viestiä{% else %}Oma projekti{% endif %} →</span>
+      </a>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% for p in putket %}
+<section class="osio putki {{ 'vaalea' if loop.index is odd else '' }}" id="putki-{{ p.id }}" aria-labelledby="h-{{ p.id }}">
+  <div class="sisa">
+    <p class="ylaots">Putki {{ p.numero }} · {{ p.tyyppi }}</p>
+    <h2 id="h-{{ p.id }}">{{ p.nimi }}</h2>
+    <p class="ingressi">{{ p.kuvaus }}</p>
+
+    <div class="putki-yla">
+      <div>
+        <h3 style="margin:0 0 14px;font-size:1.1rem">Putken kulku</h3>
+        <ol class="kulku">
+          <li class="laukaisija"><span class="pieni">Laukaisija</span><b>{{ p.laukaisija }}</b></li>
+          {% if p.viestit %}
+          {% for v in p.viestit %}
+          <li><span class="pieni">Viesti {{ loop.index }}</span><a href="#v-{{ v.id }}" data-avaa="{{ v.id }}">{{ v.aiherivi }}</a><span class="ajoitus">{{ v.ajoitus }}</span></li>
+          {% endfor %}
+          {% else %}
+          {% for s in p.vaiheet %}
+          <li><span class="pieni">Vaihe {{ loop.index }}</span><b>{{ s.otsikko }}</b><span class="ajoitus">{{ s.teksti }}</span></li>
+          {% endfor %}
+          {% endif %}
+          <li class="loppu"><span class="pieni">Poistuu putkesta, kun</span>{% for x in p.poistuminen %}<span class="ajoitus">{{ x }}</span>{% endfor %}</li>
+        </ol>
+        {% if p.ulkoinen %}<p style="margin:8px 0 0"><a class="nappi paa" href="{{ p.ulkoinen.url }}">{{ p.ulkoinen.teksti }} ↗</a></p>{% endif %}
+      </div>
+      <div class="tiedot">
+        <h3>Tavoite</h3><p>{{ p.tavoite }}</p>
+        <h3>Kohderyhmä</h3><p>{{ p.kohderyhma }}</p>
+        <h3>Mittarit</h3><ul>{% for m in p.mittarit %}<li>{{ m }}</li>{% endfor %}</ul>
+        <details><summary>Näin rakennat putken Custobariin</summary><ol style="margin:10px 0 0;padding-left:20px;color:var(--teksti);font-size:.95rem">{% for x in p.custobar %}<li style="margin:4px 0">{{ x }}</li>{% endfor %}</ol></details>
+        {% if p.huomio %}<p class="huomio"><strong>Huomio:</strong> {{ p.huomio }}</p>{% endif %}
+      </div>
+    </div>
+
+    {% if p.viestit %}
+    <div class="valilehdet" role="tablist" aria-label="{{ p.nimi }}: viestit">
+      {% for v in p.viestit %}
+      <button type="button" role="tab" id="tab-{{ v.id }}" aria-controls="v-{{ v.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-ryhma="{{ p.id }}">Viesti {{ loop.index }}<small>{{ v.ajoitus }}</small></button>
+      {% endfor %}
+    </div>
+    {% for v in p.viestit %}
+    {% set y = v.tarkastukset.yhteenveto %}
+    <article class="viestikortti" id="v-{{ v.id }}" role="tabpanel" aria-labelledby="tab-{{ v.id }}" data-ryhma="{{ p.id }}" data-kansio="{{ v.kansio }}/"{% if not loop.first %} hidden{% endif %}>
+      <div>
+        <div class="valitsin" role="group" aria-label="Esikatselun koko">
+          <button type="button" aria-pressed="true" data-nakyma="tyopoyta">Työpöytä</button>
+          <button type="button" aria-pressed="false" data-nakyma="mobiili">Mobiili</button>
+        </div>
+        <div class="esikatselu"><div class="kehys"><img src="{{ v.kansio }}/viesti.png" data-tyopoyta="{{ v.kansio }}/viesti.png" data-mobiili="{{ v.kansio }}/viesti-mobiili.png" alt="Kuva viestistä ”{{ v.otsikko }}”. Koko teksti löytyy HTML- ja tekstiversiosta." width="680" loading="lazy"></div></div>
+      </div>
+      <div>
+        <p class="ylaots">Viesti {{ loop.index }} · {{ v.ajoitus }}</p>
+        <h3 style="margin:6px 0 14px;font-size:1.35rem">{{ v.otsikko }}</h3>
+        <dl class="meta">
+          <dt>Aiherivi</dt><dd><span data-kentta="aiherivi">{{ v.aiherivi }}</span><button type="button" class="nappi toissa pieni" data-kopioi="aiherivi">Kopioi</button></dd>
+          <dt>Esikatseluteksti</dt><dd><span data-kentta="preheader">{{ v.preheader }}</span><button type="button" class="nappi toissa pieni" data-kopioi="preheader">Kopioi</button></dd>
+          <dt>Lähettäjä</dt><dd><span>{{ a.lahettaja_nimi }} &lt;{{ a.lahettaja_osoite }}&gt;</span></dd>
+        </dl>
+        <div class="toiminnot">
+          <button type="button" class="nappi paa" data-toiminto="html">Kopioi HTML-koodi</button>
+          <a class="nappi toissa" href="{{ v.kansio }}/viesti.html" target="_blank" rel="noopener">Avaa HTML-versio</a>
+        </div>
+        <p class="tila" role="status" aria-live="polite"></p>
+        <details><summary>Tekstiversio</summary>
+          <p style="margin:8px 0"><button type="button" class="nappi toissa pieni" data-toiminto="txt">Kopioi tekstiversio</button></p>
+          <pre class="tekstiversio">{{ v.teksti }}</pre>
+        </details>
+        <div class="laskuri"><span class="merkki m-ok">OK: {{ y.ok }}</span><span class="merkki m-varoitus">Huomio: {{ y.varoitus }}</span><span class="merkki m-virhe">Virhe: {{ y.virhe }}</span></div>
+        <details><summary>Tarkastukset</summary>
+          <ul class="tarkastukset">
+          {% for t in v.tarkastukset.tarkastukset|sort(attribute='tila', reverse=True) %}
+            <li><span class="ikoni i-{{ t.tila }}">{{ {'ok':'OK','varoitus':'Huomio','virhe':'Virhe'}[t.tila] }}</span><span>{{ t.nimi }}</span><small>{{ t.tieto }}</small></li>
+          {% endfor %}
+          </ul>
+        </details>
+      </div>
+    </article>
+    {% endfor %}
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+<section class="osio" aria-labelledby="h-ukk">
+  <div class="sisa ukk">
+    <p class="ylaots">Usein kysyttyä</p>
+    <h2 id="h-ukk">Kysymyksiä automaatioista</h2>
+    <h3>Lähtevätkö viestit jo tilaajille?</h3>
+    <p>Eivät. Sivu tuottaa valmiit viestit ja ohjeet, mutta putket rakennetaan Custobariin käsin ja testataan ennen käyttöönottoa. Ihminen päättää aina viimeisen sanan.</p>
+    <h3>Miksi listalla ei ole hylättyä ostoskoria?</h3>
+    <p>LohiAI ei myy tuotteita, joten sen paikalla on selauksen hylkäys: muistutus, kun tilaaja tutustui Sivutarkastajaan mutta ei kokeillut sitä. Verkkokaupassa samaan rakenteeseen vaihdetaan laukaisijaksi ostoskoriin lisätty tuote.</p>
+    <h3>Mistä viestien ulkoasu tulee?</h3>
+    <p>Pohja on sama kuin viikkokirjeessä: Custobarin kirjemoduulit ja LohiAI-sivuston värit. Design-koosteen mukaan viestissä on yksi pää-CTA bulletproof-nappina, leipäteksti 16/24 px, alleviivatut linkit ja kontrasti vähintään 4,5:1.</p>
+    <h3>Voiko putket tehdä toiselle sivustolle?</h3>
+    <p>Voi. Kun asetuksiin vaihdetaan sivuston osoite, yhteystiedot ja värit, {{ a.agentti }} kirjoittaa putkien sisällön uuden sivuston aineistosta. Ohje on <a href="https://github.com/taimenmiesai/sahkopostiautomaatio/blob/HEAD/UUSI_PUTKI.md">GitHubissa</a>.</p>
+  </div>
+</section>
+
+<section class="osio tumma" aria-labelledby="h-lisaa">
+  <div class="sisa kaista">
+    <div>
+      <p class="ylaots">Lisää projekteja</p>
+      <h2 id="h-lisaa" style="color:#fff">Mitä muuta olemme rakentaneet?</h2>
+      <p style="margin:0">Viikkokirjeet, Sivutarkastaja, Kokoaja ja muut tekoälyprojektit löytyvät Projektit-sivulta.</p>
+    </div>
+    <div><a class="pilleri" href="{{ a.sivusto_url }}/projektit/">Kaikki projektit →</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="sisa">
+    <div><p class="ots">{{ a.brandi }} · Juha Salonen</p><p>{{ a.footer_iskulause }} <a href="mailto:{{ a.yhteys_email }}">{{ a.yhteys_email }}</a></p></div>
+    <p><a href="{{ a.sivusto_url }}/">Aikajana</a> · <a href="https://github.com/taimenmiesai/sahkopostiautomaatio">GitHub</a></p>
+  </div>
+</footer>
+
+<textarea class="piilo" id="leike" aria-hidden="true" tabindex="-1"></textarea>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  async function kopioi(teksti, tilaRivi, mika){
+    try { await navigator.clipboard.writeText(teksti); }
+    catch(e){ const t=document.getElementById('leike'); t.value=teksti; t.select(); document.execCommand('copy'); }
+    tilaRivi.textContent = mika + ' kopioitu leikepöydälle.';
+    clearTimeout(tilaRivi._t); tilaRivi._t = setTimeout(()=>tilaRivi.textContent='', 4000);
+  }
+  function avaa(id, siirry){
+    const tab = document.getElementById('tab-' + id); if (!tab) return;
+    const ryhma = tab.dataset.ryhma;
+    document.querySelectorAll('[role=tab][data-ryhma="'+ryhma+'"]').forEach(b => b.setAttribute('aria-selected', b === tab));
+    document.querySelectorAll('[role=tabpanel][data-ryhma="'+ryhma+'"]').forEach(p => p.hidden = p.id !== 'v-' + id);
+    if (siirry) document.getElementById('v-' + id).scrollIntoView({block:'start'});
+  }
+  document.querySelectorAll('[role=tab]').forEach(b => {
+    b.addEventListener('click', () => avaa(b.id.slice(4)));
+    b.addEventListener('keydown', e => {
+      if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
+      const kaikki = [...document.querySelectorAll('[role=tab][data-ryhma="'+b.dataset.ryhma+'"]')];
+      const i = (kaikki.indexOf(b) + (e.key === 'ArrowRight' ? 1 : kaikki.length - 1)) % kaikki.length;
+      kaikki[i].focus(); avaa(kaikki[i].id.slice(4));
+    });
+  });
+  document.querySelectorAll('[data-avaa]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); avaa(a.dataset.avaa, true); history.replaceState(null, '', '#v-' + a.dataset.avaa); }));
+  if (location.hash.startsWith('#v-')) avaa(location.hash.slice(3), true);
+
+  document.querySelectorAll('.viestikortti').forEach(k => {
+    const tila = k.querySelector('.tila'), img = k.querySelector('.esikatselu img'), laatikko = k.querySelector('.esikatselu');
+    k.querySelectorAll('[data-nakyma]').forEach(b => b.addEventListener('click', () => {
+      const mob = b.dataset.nakyma === 'mobiili';
+      img.src = mob ? img.dataset.mobiili : img.dataset.tyopoyta;
+      laatikko.classList.toggle('mobiili', mob);
+      k.querySelectorAll('[data-nakyma]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    }));
+    k.querySelectorAll('[data-kopioi]').forEach(b => b.addEventListener('click', () =>
+      kopioi(k.querySelector('[data-kentta="'+b.dataset.kopioi+'"]').textContent, tila, b.dataset.kopioi === 'aiherivi' ? 'Aiherivi' : 'Esikatseluteksti')));
+    k.querySelector('[data-toiminto="html"]').addEventListener('click', async () => {
+      try {
+        const html = await (await fetch(k.dataset.kansio + 'viesti.html', {cache:'no-store'})).text();
+        kopioi(html, tila, 'HTML-koodi (' + Math.round(new Blob([html]).size/1024) + ' kt)');
+      } catch(e) { tila.textContent = 'HTML-koodia ei saatu ladattua. Avaa HTML-versio ja kopioi koodi sieltä.'; }
+    });
+    k.querySelector('[data-toiminto="txt"]').addEventListener('click', () => kopioi(k.querySelector('pre').textContent, tila, 'Tekstiversio'));
+  });
+})();
+</script>
+</body>
+</html>

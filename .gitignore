@@ -1,0 +1,4 @@
+kirjeet/*/lahde/
+__pycache__/
+*.pyc
+_esikatselu.html

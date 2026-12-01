@@ -1,0 +1,104 @@
+{
+  "id": "uudelleenaktivointi",
+  "numero": "05",
+  "nimi": "Uudelleenaktivointi ja listan siivous",
+  "tyyppi": "Uudelleenaktivointi passiivisille tilaajille",
+  "lappu": "Uudelleenaktivointi",
+  "lyhyesti": "Kolme viestiä tilaajalle, joka ei ole avannut kirjeitä 90 päivään. Lopuksi passiiviset poistetaan listalta.",
+  "kuvaus": "Passiivinen lista heikentää toimitettavuutta. Ensimmäinen viesti kertoo, mitä on tapahtunut. Toinen antaa valita harvemman tahdin. Kolmas kysyy suoraan, jatketaanko, ja jos tilaaja ei reagoi, hänet poistetaan listalta 14 päivän kuluttua.",
+  "laukaisija": "Tilaaja ei ole avannut eikä klikannut yhtään viestiä 90 päivään.",
+  "tavoite": "Herättää kiinnostus uudelleen tai siivota passiiviset osoitteet listalta.",
+  "kohderyhma": "Tilaajat, jotka ovat olleet listalla yli 90 päivää ilman avauksia tai klikkauksia.",
+  "poistuminen": [
+    "Tilaaja avaa tai klikkaa minkä tahansa viestin (palaa normaaliksi tilaajaksi).",
+    "Tilaaja valitsee harvemman tahdin (tagi tahti_kuukausi).",
+    "Tilaaja perui tilauksen."
+  ],
+  "mittarit": [
+    "Uudelleenaktivoitujen osuus",
+    "Listalta poistettujen määrä",
+    "Koko listan avausprosentti ennen ja jälkeen siivouksen"
+  ],
+  "custobar": [
+    "Segmentti: viimeisin avaus tai klikkaus yli 90 päivää sitten ja sähköpostilupa voimassa.",
+    "Viesti 1 → odota 5 päivää → ehto: ei avausta → viesti 2 → odota 7 päivää → ehto: ei avausta → viesti 3.",
+    "Viestin 2 linkit: tahti_viikko ja tahti_kuukausi -tagit.",
+    "Viestin 3 jälkeen odota 14 päivää → ei klikkausta → poista sähköpostilupa (sunset)."
+  ],
+  "huomio": "Viestin 1 poiminnat kannattaa päivittää aikajanan uusimmista vaiheista ennen kuin putki otetaan käyttöön.",
+  "viestit": [
+    {
+      "id": "uudelleenaktivointi-1",
+      "ajoitus": "Kun 90 päivää on kulunut ilman avauksia",
+      "aiherivi": "Sillä välin aikajanalle on tullut paljon uutta",
+      "preheader": "Tiivistelmä tärkeimmistä: oma verkkopalvelu, somemainonnan simulaattori ja viisi agenttia.",
+      "ylaotsikko": "Kuulumisia",
+      "otsikko": "Tässä tärkeimmät uudet vaiheet",
+      "ingressi": "Emme ole kuulleet toisistamme hetkeen, joten **kokosin tähän tärkeimmät uudet vaiheet** yhdeksi viestiksi.",
+      "kuva": "hakukoneet.jpg",
+      "kuva_alt": "Piirroskuva: mies kuvaa videokameralla järvimaisemaa, ja hymyilevä tietopilvi pitelee suurennuslasia.",
+      "kappaleet": [],
+      "lista_otsikko": "Poimintoja aikajanalta",
+      "lista": [
+        "**Sivutarkastaja:** ensimmäinen oma verkkopalvelu tarkastaa saavutettavuuden, SEO:n ja GEO:n.",
+        "**Metamainonta-simulaattori:** somemainokset syntyvät sivuston sisällöstä automaattisesti.",
+        "**Viisi agenttia:** jokaisella projektilla on oma tekoälyasiantuntijansa.",
+        "**Kokoaja:** yhdestä osoitteesta valmiiksi kampanjaksi."
+      ],
+      "hyoty": "**Lyhyesti:** matka alkoi 14.11.2026, ja aikajanalla on jo 20 vaihetta ensimmäisistä kokeiluista omiin verkkopalveluihin.",
+      "cta_teksti": "Katso koko aikajana",
+      "cta_url": "https://lohiai.wordpress.com/",
+      "ps": "Aikajana päivittyy edelleen: joka ilta tekoäly ehdottaa uutta vaihetta, ja minä hyväksyn sen ennen julkaisua."
+    },
+    {
+      "id": "uudelleenaktivointi-2",
+      "ajoitus": "5 päivää viestin 1 jälkeen, jos ei avausta",
+      "aiherivi": "Tuleeko LohiAI-kirje liian usein?",
+      "preheader": "Voit valita, tuleeko kirje joka viikko vai vain silloin, kun on jotain isoa kerrottavaa.",
+      "ylaotsikko": "Sinä päätät",
+      "otsikko": "Valitse sopiva tahti",
+      "ingressi": "Ehkä viikkokirje tulee liian usein. **Valitse alta, miten haluat jatkaa.** Klikkaus riittää.",
+      "kappaleet": [
+        "Nappi pitää kaiken ennallaan. Alla olevilla linkeillä voit harventaa kirjeitä tai lopettaa tilauksen kokonaan."
+      ],
+      "cta_teksti": "Jatkan viikkokirjeen tilaajana",
+      "cta_url": "https://lohiai.wordpress.com/",
+      "cta_tagi": "tahti_viikko",
+      "valinnat_otsikko": "Muut vaihtoehdot",
+      "valinnat": [
+        {
+          "teksti": "Vain isot uutiset, noin kerran kuussa",
+          "kuvaus": "Saat kirjeen vain, kun valmistuu uusi projekti",
+          "url": "https://lohiai.wordpress.com/projektit/",
+          "tagi": "tahti_kuukausi"
+        },
+        {
+          "teksti": "En halua enää viestejä",
+          "kuvaus": "Tilaus päättyy heti",
+          "url": "--unsubscribe_link--"
+        }
+      ],
+      "ps": "Olipa valintasi mikä tahansa, kiitos, että olet ollut mukana.",
+      "valinnat_sijainti": "cta_jalkeen"
+    },
+    {
+      "id": "uudelleenaktivointi-3",
+      "ajoitus": "7 päivää viestin 2 jälkeen, jos ei vieläkään avausta",
+      "aiherivi": "Poistanko sinut LohiAI-kirjeen listalta?",
+      "preheader": "Jos et avaa yhtään tämän viestin linkeistä, lopetan kirjeiden lähettämisen 14 päivän kuluttua.",
+      "ylaotsikko": "Viimeinen viesti",
+      "otsikko": "Jatketaanko vielä yhdessä?",
+      "ingressi": "En halua täyttää postilaatikkoasi turhaan. **Jos kirjeet eivät enää kiinnosta, sinun ei tarvitse tehdä mitään:** poistan sinut listalta 14 päivän kuluttua.",
+      "kuva": "juha.jpg",
+      "kuva_alt": "Piirroskuva: silmälasipäinen mies vihreässä lippalakissa vilkuttaa järvimaiseman edessä, vieressä hymyilevä tietopilvi.",
+      "kappaleet": [
+        "Jos haluat jatkaa, klikkaa alla olevaa nappia. Silloin kaikki jatkuu kuten ennenkin."
+      ],
+      "cta_teksti": "Haluan jatkaa tilaajana",
+      "cta_url": "https://lohiai.wordpress.com/",
+      "cta_tagi": "tahti_viikko",
+      "lopputervehdys": "Kiitos tähänastisesta,",
+      "ps": "Voit palata milloin tahansa: aikajana on avoinna kaikille osoitteessa [lohiai.wordpress.com](https://lohiai.wordpress.com/)."
+    }
+  ]
+}

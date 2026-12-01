@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta http-equiv="Content-Type" content="text/html charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <title>Osa 3/4: Somemainokset sivuston sisällöstä</title>
+    <!--[if mso]>
+      <style data-premailer="ignore">
+          * {font-family: Arial, sans-serif !important;}
+          ul, ol {margin: 0 !important;}
+      </style>
+    <![endif]-->
+    <style data-premailer="ignore">
+        html, body { margin: 0 auto !important; padding: 0 !important; height: 100% !important; width: 100% !important; }
+        * { -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+        div[style*="margin: 16px 0"] { margin: 0 !important; }
+        table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; }
+        table table table { table-layout: auto; }
+        *[x-apple-data-detectors], .unstyle-auto-detected-links *, .aBn {
+            border-bottom: 0 !important; cursor: default !important; color: inherit !important; text-decoration: none !important;
+            font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important;
+        }
+        .a6S { display: none !important; opacity: 0.01 !important; }
+        img.g-img+div { display: none !important; }
+        span.MsoHyperlink { mso-style-priority: 99; color: #B35600; text-decoration: underline; }
+        span.MsoHyperlinkFollowed { mso-style-priority: 99; color: #B35600; text-decoration: underline; }
+    </style>
+    <style>
+        a { color: #B35600; text-decoration: underline; font-weight: normal; }
+        h1, h2, h3, .h1, .h2, .h3 { margin: 0; word-break: break-word; }
+        p { margin: 0; padding: 0; font-size: inherit; line-height: inherit; }
+        strong { font-weight: bold; }
+        .btn, .btn-txt { font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 18px; font-weight: bold; letter-spacing: 0px; text-decoration: none; }
+        .btn { display: inline-block; padding: 15px 24px; background-color: #B35600; border-radius: 6px; mso-padding-alt: 0; mso-text-raise: 24px; mso-font-width: 400%; }
+        .btn-txt { color: #ffffff; mso-text-raise: 12px; mso-font-width: 100%; }
+    </style>
+    <style>
+        @media screen and (max-width: 789px) {
+            .padding-on-mobile { padding-right: 20px !important; padding-left: 20px !important; }
+            .h1 { font-size: 24px !important; line-height: 30px !important; }
+            .hide-on-mobile { display: none !important; }
+            a.btn { display: block !important; text-align: center !important; }
+        }
+        /* Nostot pinoon vasta puhelimella (ei editorin tai lukuruudun kapeammassa näkymässä) */
+        @media screen and (max-width: 480px) {
+            th.lohi-sarake { display: block !important; width: 100% !important; max-width: 100% !important; }
+        }
+        /* Tumma tila (Apple Mail, iOS Mail, Outlook Mac/iOS) */
+        @media (prefers-color-scheme: dark) {
+            body, table[bgcolor="#F4F4F4"] { background-color: #121212 !important; }
+            [bgcolor="#ffffff"], [bgcolor="#feffff"] { background-color: #1c1d1a !important; }
+            [bgcolor="#FFF6EB"] { background-color: #2a241c !important; }
+            [style*="color: #21231E"], [style*="color: #3D3D3D"] { color: #f2f2ee !important; }
+            [style*="color: #B35600"] { color: #FFB74D !important; }
+        }
+        [data-ogsb] body, [data-ogsb] table[bgcolor="#F4F4F4"] { background-color: #121212 !important; }
+        [data-ogsb] [bgcolor="#ffffff"], [data-ogsb] [bgcolor="#feffff"] { background-color: #1c1d1a !important; }
+        [data-ogsc] [style*="color: #21231E"] { color: #f2f2ee !important; }
+    </style>
+</head>
+<body data-utm-campaign="opintopolku" width="100%" style="margin: 0; padding: 0 !important; mso-line-height-rule: exactly; background-color: #F4F4F4;"><table align="center" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#F4F4F4" style="background-color: #F4F4F4; border-collapse: collapse;"><tbody><tr><th align="center">
+    <!-- Visually Hidden Preheader Text : BEGIN -->
+    <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: sans-serif;">Simulaattori näyttää, miten yhdestä sivusta syntyy syötepostaus, kuvajulkaisu ja tarina.&#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; &#8199;&#65279;&#847; </div>
+    <!-- Visually Hidden Preheader Text : END --><!--[if mso]> <table><tr><th align="center" width="790" style="width: 790px; padding: 0;"> <![endif]-->
+    <table align="center" cellspacing="0" cellpadding="0" border="0" width="100%" style="width: 100%; border-collapse: collapse; max-width: 790px;" class="bg-container">
+      <tbody><tr>
+        <th align="center" style="padding: 0;" class="cb-module-wrapper">
+<!-- HEADER -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" style="border-collapse: collapse; max-width: 790px;" data-generator-module-id="0551c7b1088a5d5416b6a4770522b5d7-0" data-generator-module-title="Header" data-utm-content="header">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color padding-on-mobile" data-bg-color-name="Module background colour" bgcolor="#ffffff" style="padding: 12px 45px 16px 45px; border-bottom: 1px solid #EBEBF3;">
+      <!--[if mso]> <table><tr><th align="center" width="700" style="width: 700px; padding: 0;"> <![endif]-->
+      <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 700px;">
+        <tr class="hide">
+          <td colspan="2" align="right" valign="top" style="padding: 0 0 8px 0;">
+            <a href="--weblink--" target="_blank" style="font-family: Helvetica, Arial, sans-serif; font-size: 13px; line-height: 17px; letter-spacing: 0px; font-weight: normal; color: #656565; text-decoration: underline;">Avaa selaimessa</a>
+          </td>
+        </tr>
+        <tr>
+          <td align="left" valign="middle" style="font-family: Helvetica, Arial, sans-serif;">
+            <a href="https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-3-header" target="_blank" style="text-decoration: none; color: #21231E;"><span style="display: inline-block; width: 14px; height: 14px; border-radius: 7px; background-color: #F57C00; vertical-align: middle; font-size: 1px; line-height: 1px;">&nbsp;</span><span style="font-family: Helvetica, Arial, sans-serif; font-size: 22px; line-height: 26px; font-weight: 800; color: #21231E; vertical-align: middle; letter-spacing: -0.3px;">&nbsp;LohiAI</span></a>
+            <div style="font-family: Helvetica, Arial, sans-serif; font-size: 12px; line-height: 16px; font-weight: normal; color: #656565; margin-top: 2px;">Tekoälymatka 14.11.2026 alkaen</div>
+          </td>
+          <td align="right" valign="middle" class="hide-on-mobile" style="font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 18px;">
+            <a href="https://lohiai.wordpress.com/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-3-header" target="_blank" style="color: #21231E; text-decoration: none; font-weight: bold;">Aikajana</a>&nbsp;&nbsp;&nbsp;
+            <a href="https://lohiai.wordpress.com/projektit/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-3-header" target="_blank" style="color: #21231E; text-decoration: none; font-weight: bold;">Projektit</a>&nbsp;&nbsp;&nbsp;
+            <a href="https://lohiai.wordpress.com/minusta/?utm_source=automaatio&amp;utm_medium=email&amp;utm_campaign=opintopolku&amp;utm_content=opintopolku-3-header" target="_blank" style="color: #21231E; text-decoration: none; font-weight: bold;">Minusta</a>
+          </td>
+        </tr>
+      </table>
+      <!--[if mso]> </th></tr></table> <![endif]-->
+    </th>
+  </tr>
+</table>
+<!-- AI-RIBBONI (Text) -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" data-generator-module-id="dc747a021833a44513a75485b137b7d3-0" data-generator-module-title="Text" data-utm-content="ai-ribboni">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color padding-on-mobile" data-bg-color-name="Module background colour" bgcolor="#F57C00" style="padding: 10px 20px;">
+      <!--[if mso]> <table><tr><th align="center" width="700" style="width: 700px; padding: 0;"> <![endif]-->
+      <div class="cb-module-wysiwyg paragraph" style="max-width: 700px; margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px; font-weight: bold; color: #21231E; text-align: center;">&#129302; Tämä kirje on tehty tekoälyn kanssa: tekstit, kuvat ja ulkoasu</div>
+      <!--[if mso]> </th></tr></table> <![endif]-->
+    </th>
+  </tr>
+</table>
+<!-- PÄÄJUTTU: TITLE -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" data-generator-module-id="367cd61d0565d1bcd1bcba156b57d3ac-0" data-generator-module-title="Title" data-utm-content="title">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color padding-on-mobile" data-bg-color-name="Module background colour" bgcolor="#ffffff" style="padding: 28px 45px 0 45px;">
+      <!--[if mso]> <table><tr><th align="center" width="700" style="width: 700px; padding: 0;"> <![endif]-->
+      <div class="cb-module-wysiwyg paragraph" style="max-width: 700px; margin: 0 0 8px 0; font-family: Helvetica, Arial, sans-serif; font-size: 13px; line-height: 18px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #B35600; text-align: left;">Opintopolku · osa 3/4</div>
+<h1 class="headline cb-module-wysiwyg h1" style="max-width: 700px; margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 28px; line-height: 34px; color: #21231E; text-transform: none; font-weight: 800; text-align: left;">Mainonta valmiiksi ennen ensimmäistä euroa</h1>
+      <!--[if mso]> </th></tr></table> <![endif]-->
+    </th>
+  </tr>
+</table>
+<!-- PÄÄJUTTU: INGRESSI (Text) -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" data-generator-module-id="dc747a021833a44513a75485b137b7d3-0" data-generator-module-title="Text" data-utm-content="ingressi">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color padding-on-mobile" data-bg-color-name="Module background colour" bgcolor="#ffffff" style="padding: 12px 45px 20px 45px;">
+      <!--[if mso]> <table><tr><th align="center" width="700" style="width: 700px; padding: 0;"> <![endif]-->
+      <div class="cb-module-wysiwyg paragraph" style="max-width: 700px; margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 17px; line-height: 26px; font-weight: normal; color: #21231E; text-align: left;">Hei --first_name--! Kolmas osa näyttää, <strong>miten sivuston sisällöstä syntyy somemainoksia automaattisesti</strong>, ensin simulaationa.</div>
+      <!--[if mso]> </th></tr></table> <![endif]-->
+    </th>
+  </tr>
+</table>
+<!-- PÄÄKUVA (Hero image) -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" data-generator-module-id="5c13742a04adc7b1088a5d5416b6a477-0" data-generator-module-title="Hero image" data-utm-content="hero">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color" data-bg-color-name="Module background colour" bgcolor="#ffffff" style="padding: 0;">
+      <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 790px;">
+        <tr>
+          <th class="" style="padding: 0;">
+            <a href="https://taimenmiesai.github.io/metamainonta/" target="_blank"><img src="https://taimenmiesai.github.io/sahkopostiautomaatio/kuvat/hakukoneet.jpg" width="790" alt="Piirroskuva: mies kuvaa videokameralla järvimaisemaa, ja hymyilevä tietopilvi pitelee suurennuslasia." border="0" style="display: block; width: 100%; height: auto; -ms-interpolation-mode: bicubic; font-family: Helvetica, Arial, sans-serif; font-size: 14px; color: #21231E;" class="cb-module-image"></a>
+          </th>
+        </tr>
+      </table>
+    </th>
+  </tr>
+</table>
+<!-- PÄÄJUTTU: TEKSTI + NAPPI (Title + text + button) -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" data-generator-module-id="30426db45c13742a04ad731060627b43-0" data-generator-module-title="Title + text + button" data-utm-content="title-text-button">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color padding-on-mobile" data-bg-color-name="Module background colour" bgcolor="#ffffff" style="padding: 24px 45px 16px 45px;">
+      <!--[if mso]> <table><tr><th align="center" width="700" style="width: 700px; padding: 0;"> <![endif]-->
+      <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" width="100%" style="max-width: 700px;">
+        <tr>
+          <th style="padding: 0 0 15px 0;">
+            <div class="cb-module-wysiwyg paragraph" style="margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: normal; color: #21231E; text-align: left;">
+<p style="margin: 0 0 16px 0;">Metamainonta-simulaattori tekee jokaiselle mainossarjalle yhden ydinviestin ja hakusanan sekä kolme muotoa: syötepostauksen, kuvajulkaisun ja tarinan. Kuvat tallentuvat Driveen, ja mainokset ohjaavat liikenteen takaisin sivustolle.</p><p style="margin: 0 0 16px 0;">Meta-yhteys on pois päältä, joten mitään ei julkaista eikä makseta. <strong>Koko ketjun näkee ennen ensimmäistäkään julkaisua.</strong></p>            </div>
+          </th>
+        </tr>
+        <tr>
+          <th style="padding: 4px 0 20px 0;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+              <th bgcolor="#FFF6EB" class="cb-module-wysiwyg paragraph" style="background-color: #FFF6EB; border-left: 6px solid #F57C00; padding: 14px 18px; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: normal; color: #21231E; text-align: left;"><strong>Mitä hyötyä?</strong> Mainonnan voi testata ja hioa kokonaan ennen kuin euroakaan käytetään.</th>
+            </tr></table>
+          </th>
+        </tr>
+        <tr>
+          <th align="left" style="padding: 0 0 15px 0;">
+            <a href="https://taimenmiesai.github.io/metamainonta/" data-paa-cta="1" data-bg-color-name="Button background colour" class="btn cb-product-link cb-mutable-bg-color" style="padding: 15px 24px; display: inline-block; font-size: 16px; line-height: 18px; font-family: Helvetica, Arial, sans-serif; font-weight: bold; letter-spacing: 0px; text-decoration: none; background-color: #B35600; border-radius: 6px; mso-padding-alt: 0; mso-text-raise: 24px; mso-font-width: 400%;">&nbsp;<span data-fg-color-name="Button text color" class="btn-txt cb-module-inline cb-mutable-fg-color" data-editor-widget="text-line" data-editor-title="Button link and text" style="color: #ffffff; mso-text-raise: 12px; mso-font-width: 100%;">Avaa simulaattori &rarr;</span>&nbsp;</a>
+          </th>
+        </tr>
+      </table>
+      <!--[if mso]> </th></tr></table> <![endif]-->
+    </th>
+  </tr>
+</table>
+<!-- ALLEKIRJOITUS JA P.S. (Text) -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" data-generator-module-id="dc747a021833a44513a75485b137b7d3-0" data-generator-module-title="Text" data-utm-content="allekirjoitus">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color padding-on-mobile" data-bg-color-name="Module background colour" bgcolor="#ffffff" style="padding: 24px 45px 28px 45px;">
+      <!--[if mso]> <table><tr><th align="center" width="700" style="width: 700px; padding: 0;"> <![endif]-->
+      <div class="cb-module-wysiwyg paragraph" style="max-width: 700px; margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; font-weight: normal; color: #21231E; text-align: left;">
+  <p style="margin: 0 0 4px 0;">Terveisin,</p>
+  <p style="margin: 0 0 16px 0;"><strong>Juha</strong></p>
+<p style="margin: 0; font-size: 15px; line-height: 22px; color: #3D3D3D;"><strong style="color: #21231E;">P.S.</strong> Simulaattorin moottori on Zuckerberg-agentti. Nimi viittaa Mark Zuckerbergiin, joka perusti Facebookin ja johtaa nykyään Metaa.</p></div>
+      <!--[if mso]> </th></tr></table> <![endif]-->
+    </th>
+  </tr>
+</table>
+<!-- FOOTER -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="cb-module" style="border-collapse: collapse; max-width: 790px;" data-generator-module-id="bd524d400512ca74d141817cd717cd7e-0" data-generator-module-title="Footer" data-utm-content="footer">
+  <tr>
+    <th align="center" valign="top" class="cb-mutable-bg-color padding-on-mobile" data-bg-color-name="Module background colour" bgcolor="#21231E" style="padding: 28px 45px;">
+      <!--[if mso]> <table><tr><th align="center" width="700" style="width: 700px; padding: 0;"> <![endif]-->
+      <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 700px;">
+        <tr>
+          <td align="left" valign="top" style="border-left: 6px solid #F57C00; padding: 2px 0 2px 16px; font-family: Helvetica, Arial, sans-serif;">
+            <p style="margin: 0 0 6px 0; font-family: Helvetica, Arial, sans-serif; font-size: 12px; line-height: 16px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #FFB74D;">LohiAI · Juha Salonen</p>
+            <p style="margin: 0 0 6px 0; font-family: Helvetica, Arial, sans-serif; font-size: 20px; line-height: 26px; font-weight: 800; color: #ffffff;">Tehdään asiakkuuksista kasvua – yhdessä.</p>
+            <p style="margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; font-weight: normal; color: #EBEBF3;">Kysyttävää tai palautetta? Vastaa tähän viestiin tai kirjoita: <a href="mailto:taimenmies@gmail.com" style="color: #ffffff; text-decoration: underline;">taimenmies@gmail.com</a></p>
+          </td>
+        </tr>
+        <tr>
+          <td align="left" valign="top" style="padding: 20px 0 16px 0; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 20px;">
+<a href="https://www.linkedin.com/in/juha-salonen-97bb3544/" target="_blank" style="color: #FFB74D; text-decoration: underline; font-weight: bold;">LinkedIn</a><span style="color: #656565;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://www.instagram.com/taimenmies/" target="_blank" style="color: #FFB74D; text-decoration: underline; font-weight: bold;">Instagram</a><span style="color: #656565;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://www.tiktok.com/@taimenmies" target="_blank" style="color: #FFB74D; text-decoration: underline; font-weight: bold;">TikTok</a><span style="color: #656565;">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="https://taimenmies.blogspot.com" target="_blank" style="color: #FFB74D; text-decoration: underline; font-weight: bold;">Blogi</a>          </td>
+        </tr>
+        <tr>
+          <td align="left" valign="top" style="padding: 16px 0 0 0; border-top: 1px solid #3A3D35; font-family: Helvetica, Arial, sans-serif; font-size: 12px; line-height: 20px; font-weight: normal; color: #C9CBC4; text-align: left;">
+            Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen. Mikäli et halua jatkossa vastaanottaa viestejämme, <a href="--unsubscribe_link--" style="text-decoration: underline; color: #ffffff; font-weight: normal; letter-spacing: 0px;">peru tilaus tästä</a>.            <br>Lähettäjä: Juha Salonen · LohiAI, Vantaa, <a href="mailto:taimenmies@gmail.com" style="color: #C9CBC4; text-decoration: underline;">taimenmies@gmail.com</a>. <a href="CUSTOBAR_TIETOSUOJASELOSTE" style="text-decoration: underline; color: #ffffff;">Tietosuojaseloste</a>.          </td>
+        </tr>
+      </table>
+      <!--[if mso]> </th></tr></table> <![endif]-->
+    </th>
+  </tr>
+</table>
+        <!--[if mso]> </th></tr></table> <![endif]--></th>
+      </tr>
+    </tbody></table>
+    <!--[if mso]></th></tr></table><![endif]--></th></tr></tbody></table></body>
+</html>

@@ -1,0 +1,28 @@
+LohiAI – Tervetuloa-sarja
+Näytä selaimessa: https://taimenmiesai.github.io/sahkopostiautomaatio/viestit/tervetuloa-3/viesti.html
+
+YKSI KLIKKAUS
+Kerro, mikä sinua kiinnostaa
+
+Hei --first_name--! Viimeinen tervetuloviesti: yhdellä klikkauksella kerrot, mistä haluat kuulla lisää.
+
+Klikkaus tallentuu kiinnostukseksi, ja sen perusteella saat jatkossa osuvampia viestejä. Mitään lomaketta ei tarvitse täyttää.
+
+Valitse aihe
+• Markkinoinnin automaatiot ja uutiskirjeet: https://lohiai.wordpress.com/projektit/viikkokirjeet/?utm_source=automaatio&utm_medium=email&utm_campaign=tervetuloa&utm_content=tervetuloa-3-valinta-kiinnostus_automaatiot
+• Saavutettavuus, SEO ja GEO: https://lohiai.wordpress.com/projektit/sivutarkastaja/?utm_source=automaatio&utm_medium=email&utm_campaign=tervetuloa&utm_content=tervetuloa-3-valinta-kiinnostus_seo
+• Somemainonta ja kampanjat: https://lohiai.wordpress.com/projektit/metamainonta-simulaattori/?utm_source=automaatio&utm_medium=email&utm_campaign=tervetuloa&utm_content=tervetuloa-3-valinta-kiinnostus_mainonta
+
+Katso kaikki projektit: https://lohiai.wordpress.com/projektit/?utm_source=automaatio&utm_medium=email&utm_campaign=tervetuloa&utm_content=tervetuloa-3-cta
+
+----------------------------------------
+Terveisin,
+Juha
+
+P.S. Jos et valitse mitään, ei hätää: viikkokirje tulee silti kerran viikossa.
+
+----------------------------------------
+Saat tämän viestin, koska olet tilannut LohiAI-uutiskirjeen.
+Peru tilaus: --unsubscribe_link--
+Tietosuojaseloste: CUSTOBAR_TIETOSUOJASELOSTE
+Juha Salonen · LohiAI · Vantaa · taimenmies@gmail.com
